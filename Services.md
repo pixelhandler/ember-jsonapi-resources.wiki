@@ -17,3 +17,14 @@ The `resource` `adapter`'s `updateResource` method sends a PATCH request with on
 You might want to buffer changes on the resource that is passed into a component using [ember-buffered-proxy], or you could just re-define the `resource`'s `adapter` prototype so that `initEvents` returns a noop instead of listening for the `attributeChanged` event.
 
 [ember-buffered-proxy]: https://github.com/yapplabs/ember-buffered-proxy
+
+## Example PostService
+
+```javascript
+import Adapter from '../adapters/post';
+import ServiceCache from 'ember-jsonapi-resources/mixins/service-cache';
+
+Adapter.reopenClass({ isServiceFactory: true });
+
+export default Adapter.extend(ServiceCache);
+```
