@@ -17,3 +17,8 @@ export default Ember.Route.extend({
 ```
 
 The store object will pluralize the type to lookup the resources' service objects.
+
+## Links
+
+- [source code](https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/services/store.js)
+- [generated docs](http://pixelhandler.github.io/ember-jsonapi-resources/docs/classes/StoreService.html)
