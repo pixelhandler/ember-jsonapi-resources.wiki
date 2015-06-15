@@ -1,6 +1,6 @@
 The service is a combination of an adapter, cache mixin, and associated serializer for the same entity. The service is an extension of that adapter with a mixin for the caching strategy for that entity.
 
-An example:
+An Post adapter that extends the `ApplicationAdapter`:
 
 ```javascript
 import ApplicationAdapter from 'ember-jsonapi-resources/adapters/application';
