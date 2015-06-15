@@ -1,0 +1,1 @@
+See the Source at : https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/adapters/application.js
