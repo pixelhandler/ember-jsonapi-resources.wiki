@@ -7,3 +7,8 @@ When using `?include=relation` in a request for a resource, the (related) includ
 The `ServiceCacheMixin` is used to provide the strategy for caching. The default `service-cache` mixin provides a basic caching plan using a time value for exiration, which is a property of the resource (defaults to 7 minutes).
 
 The `store` service is a facade for the services associated with each resource. The service is an extension of that adapter with a mixin for the caching strategy for that entity. Calling `this.store.find('entity')` in a route's model hook will lookup the service for that entity and call that service's `find` method. The service is a combination of an adapter, cache mixin, and associated serializer for the same entity. 
+
+## Links
+
+- [source code](https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/mixins/service-cache.js)
+- [generated docs](http://pixelhandler.github.io/ember-jsonapi-resources/docs/classes/ServiceCacheMixin.html)
