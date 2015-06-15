@@ -33,7 +33,7 @@ The commented out code is an example of how to setup the relationships.
 
 The relationships are async using promise proxy objects. So when a template accesses  the `resource`'s relationship a request is made for the relation.
 
-## Extending `Resource` to create your prototypes:
+## Extending `Resource`
 
 A Post resource:
 
