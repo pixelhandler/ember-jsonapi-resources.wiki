@@ -1,0 +1,9 @@
+Managing a distributed cache requires flexibility. When a client application receives a representation of a resource from a server, the client should be able to expire that cached object (in the browser application) based on the response headers; or by whatever means the developer chooses.
+
+The `store` object caches deserialized resources using the service instance for each resource.
+
+When using `?include=relation` in a request for a resource, the (related) included resources will be deserialized and cached using the `cacheDuration` value set on the resource prototype (model).
+
+The `ServiceCacheMixin` is used to provide the strategy for caching. The default `service-cache` mixin provides a basic caching plan using a time value for exiration, which is a property of the resource (defaults to 7 minutes).
+
+The store service is a facade for the services for each resource. Calling `this.store.find('entity')` in a route's model hook will lookup the service for that entity and call that service's `find` method. The service is a combination of an adapter, cache mixin, and associated serializer for the same entity. The service is an extension of that adapter with a mixin for the caching strategy for that entity.
