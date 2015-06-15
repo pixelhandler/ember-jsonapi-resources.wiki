@@ -1,0 +1,1 @@
+The wiki section of this repo provides a guide for using the ember-jsonapi-resources addon. The test application code is referenced as a practical example to using this lightweight data persistence library for an Ember.js App build with Ember CLI that communicates with an API following the JSON API 1.0 specification. For general info about the project see the [README](README.md)
