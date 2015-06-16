@@ -98,7 +98,6 @@ resource: Ember.computed('post', function() {
   {{! preview of the resource }}
   <h1>{{resource.title}}</h1>
   <small>
-    <span class="author">{{resource.author.name}}</span>&nbsp;
     <span class="date">({{resource.date}})</span>
   </small>
   <hr>
