@@ -12,7 +12,7 @@ The caching plan for a service is simply a mixin that can be easily customized. 
 
 Service objects are "evented" to facilitate close to real-time updates:
 
-- When an `attr` is `set` and the value has changed an `attributeChanged` event is triggered on the `resource`'s service object. By default, the adapter listens to this event and handles it with a call to `updateResource`.
+- When an `attr` is `set` and the value has changed an `attributeChanged` event is triggered on the `resource`'s `service` object. By default, the adapter listens to this event and handles it with a call to `updateResource`.
 - The `resource` `adapter`'s `updateResource` method sends a PATCH request with only the data for the changed attributes.
 
 You may want to buffer changes on the resource when passing it into a component by using [ember-buffered-proxy]. Or, you could just re-define the `resource`'s `adapter` prototype so that `initEvents` returns a noop instead of listening for the `attributeChanged` event.
