@@ -38,14 +38,14 @@ actions: {
   <strong>Edit a Blog Post</strong>
 </p>
 {{form-post post=model isNew=model.isNew}}
-``
+```
 
 ```hbs
 <p>
   <strong>Create a Blog Post</strong>
 </p>
 {{form-post post=model isNew=model.isNew on-save="save" on-cancel="cancel"}}
-``
+```
 
 * Component using a buffered proxy property for the model reference
 
