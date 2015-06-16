@@ -32,3 +32,8 @@ You will need a backend that implements the JSON API 1.0 specification. The [JSO
 ## Configuration
 
 * [Config](Config)
+
+## Cookbooks
+
+* [Creating a New Resource](Creating a New Resource)
+* [Buffering Changes](Buffering Changes)
