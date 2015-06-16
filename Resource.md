@@ -1,10 +1,13 @@
-See the source code at : https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/models/resource.js
+A Resource (or 'model') resembles the structure of an object as defined by the JSON API 1.0 Specification. The `Resource` prototype creates hashes for: `attributes`, `relationships`, `links`, `meta`, and has attributes: `id` and `type`. The properties and structure of a model created by extending `Resource` closely follow the objects defined by the JSON API specification.
 
-## A Resource
+A resource instance has its `attributes` set through the `deserialize` methods of a serializer after an adapter makes a request. The `attributes` of the resource instance receive the same `attributes` in the payload of the request. The same pattern applies for the `relationships` of a JSON API resource. The `relationships` property of a resoruce instance has all the related URL's to fetch the related resources.
 
-(Or a 'Model') Follows the structure of an object as defined by the JSON API 1.0 Specification. The `Resource` prototype creates hashes for: `attributes`, `relationships`, `links`, `meta`, and has attributes: `id` and `type`.
+The related objects of a resource are setup using helpers `hasOne` and `hasMany`. The `attr` helper is a computed property that has a getter and setter for the same value on that is set on the "protected" `attributes` hash of the resource object. These helpers are used when you extend `Resource` to create prototypes for the models (resources) in your application.
 
-See the code documentation for a [Resource](http://pixelhandler.github.io/ember-jsonapi-resources/docs/classes/Resource.html)
+## Links
+
+- [source code](https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/models/resource.js)
+- [generated docs](http://pixelhandler.github.io/ember-jsonapi-resources/docs/classes/Resource.html)
 
 ## Blueprint
 
@@ -35,7 +38,11 @@ The relationships are async using promise proxy objects. So when a template acce
 
 ## Extending `Resource`
 
-A Post resource:
+Below are a few resources that are related. A post has one author, and an author has many posts. A post has many comments and a comment has one post. A comment has one commenter and a commenter has many comments.
+
+The `hasOne` and `hasMany` helpers setup a resource prototype to use asynchronous request to fetch the related resource(s) on demand. When the related property is used, for example in a template, then the request is made and after the fetch resolves the related resource(s) are assigned to the relation on the resource.
+
+* A Post Resource:
 
 ```javascript
 import Ember from 'ember';
@@ -55,7 +62,7 @@ export default Resource.extend({
 });
 ```
 
-An Author resource:
+* An Author Resource:
 
 ```javascript
 import Ember from 'ember';
@@ -73,7 +80,7 @@ export default Resource.extend({
 });
 ```
 
-A Comment resource:
+* A Comment Resource:
 
 ```javascript
 import Ember from 'ember';
@@ -97,7 +104,7 @@ export default Resource.extend({
 });
 ```
 
-A Commenter resource:
+* A Commenter Resource:
 
 ```javascript
 import Ember from 'ember';

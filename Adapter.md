@@ -1,6 +1,6 @@
 The service is a combination of an adapter, cache mixin, and associated serializer for the same entity. The service is an extension of that adapter with a mixin for the caching strategy for that entity.
 
-An Post adapter that extends the `ApplicationAdapter`:
+An example `PostAdapter` that extends the `ApplicationAdapter`:
 
 ```javascript
 import ApplicationAdapter from 'ember-jsonapi-resources/adapters/application';
@@ -21,6 +21,10 @@ export default ApplicationAdapter.extend({
   }
 });
 ```
+
+In this example a custom URL is configured using the `url` property and a config setting in the consuming application's `config/environment.js` file.
+
+Also, the `fetchUrl` method is used to manipulate the URL. In this case the API server is running on a domain that is proxied into the same domain as the client application. So, to make a request on the same domain the proxied domain needs to be replaced. The configuration and any custom use of URLs is up to the developer using the `url` property in combination with the `fetchUrl` method.
 
 ### Links:
 

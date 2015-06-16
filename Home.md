@@ -6,13 +6,15 @@ For general info about the project see the [README](https://github.com/pixelhand
 
 ## About the project
 
-Ember JSONAPI Resources is a library for data persistence that is a stand-alone solution. Simply install the addon then use `ember generate resource name` to create the objects your app needs persist date to a backend that implement the [JSON API](http://jsonapi.org) 1.0 specification.
+Ember JSONAPI Resources is a library for data persistence that is a stand-alone solution. Simply install the addon then use `ember generate resource <name>` to create the objects your application that will persist data to the API server which implements the [JSON API](http://jsonapi.org) 1.0 specification.
 
 ## Getting Started
 
-You will need a backend that implements the 1.0 spec. The [JSONAPI::Resources gem](https://github.com/cerebris/jsonapi-resources) is the inspiration for this project and does a great job of bootstrapping a backend using [Ruby on Rails](http://rubyonrails.org).
+Read up on the [JSON API format](http://jsonapi.org/format) before you get started with this addon. The concepts of a "resource" are leaned on heavily for the objects provided in this library.
 
-Read up on the [JSON API format](http://jsonapi.org/format) before you get started with this addon. The concepts of a "resource" are leaned on heavily for the objects provided in this library for an Ember.js data persistence solution.
+The aim of this data persistence solution (for an Ember.js application) is to closely resemble the representation of your resource in JSON - both in the [Ember.js](http://emberjs.com) application and in the requests to your application server.
+
+You will need a backend that implements the JSON API 1.0 specification. The [JSONAPI::Resources gem](https://github.com/cerebris/jsonapi-resources) is the inspiration for this project, and does a great job of bootstrapping an API server using [Ruby on Rails](http://rubyonrails.org).
 
 ## Base Prototypes
 
