@@ -29,3 +29,7 @@ Adapter.reopenClass({ isServiceFactory: true });
 
 export default Adapter.extend(ServiceCache);
 ```
+
+## Links
+
+- [generated services in test app](https://github.com/pixelhandler/ember-jsonapi-resources/tree/master/tests/dummy/app/services)
