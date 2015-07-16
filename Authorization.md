@@ -1,1 +1,3 @@
-## Mixin for configuration HTTP Authorization request-header credentials
+## Mixin
+
+Provides configuration HTTP Authorization request-header credentials.
