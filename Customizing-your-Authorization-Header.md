@@ -8,7 +8,7 @@ default setup for sending HTTP Authorization with `window.fetch`
 ## Solution
 
 The addon provides an authorization mixin that is used by the adapter to
-mange the HTTP Authorization request-header credentails/token.
+manage the HTTP Authorization request-header credentails/token.
 
 See: [Authorization Mixin](Authorization).
 
