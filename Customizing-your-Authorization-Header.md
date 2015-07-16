@@ -1,11 +1,11 @@
-## HTTP Authorization Request Header
+## Cookbook: HTTP Authorization Request Header
 
 ### Problem
 
 My applicaiton uses authentication that is not consitent with the
 default setup for sending HTTP Authorization with `window.fetch`
 
-## Solution
+### Solution
 
 The addon provides an authorization mixin that is used by the adapter to
 manage the HTTP Authorization request-header credentails/token.
