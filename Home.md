@@ -39,3 +39,4 @@ You will need a backend that implements the JSON API 1.0 specification. The [JSO
 
 * [Creating a New Resource](Creating a New Resource)
 * [Buffering Changes](Buffering Changes)
+* [Custom HTTP Authorization](Customizing-your-Authorization-Header)
