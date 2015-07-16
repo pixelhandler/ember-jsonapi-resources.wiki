@@ -1,4 +1,4 @@
-## Cookbook: HTTP Authorization Request Header
+## HTTP Authorization Request Header
 
 ### Problem
 
