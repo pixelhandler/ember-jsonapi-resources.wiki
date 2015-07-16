@@ -1,5 +1,17 @@
 ## HTTP Authorization Request Header
 
+### Problem
+
+My applicaiton uses authentication that is not consitent with the
+default setup for sending HTTP Authorization with `window.fetch`
+
+## Solution
+
+The addon provides an authorization mixin that is used by the adapter to
+mange the HTTP Authorization request-header credentails/token.
+
+See: [Authorization Mixin](Authorization).
+
 The example below should work for using `ember-simple-auth`.
 
 In your Ember CLI app use `ember g mixin authorization`; then configure the
@@ -20,3 +32,16 @@ AuthorizationMixin.reopen({
     }
 });
 ```
+
+## Discussion
+
+The Mixin can use localStorage or sessionStorage and has properties to
+lookup the credentials/token in a computed property `authorizationCredential`.
+
+The adapter method `fetchAuthorizationHeader` uses two properties for including
+the Authoriztion Header in your fetch request: `authorizationCredential` and 
+`authorizationHeaderField`. You have two options to customize the for sending
+credentials with your requests.
+
+1. Reopen the mixin as in the above solution
+2. In your adapter re-define the `fetchAuthorizationHeader` method
