@@ -40,7 +40,7 @@ lookup the credentials/token in a computed property `authorizationCredential`.
 
 The adapter method `fetchAuthorizationHeader` uses two properties for including
 the Authoriztion Header in your fetch request: `authorizationCredential` and 
-`authorizationHeaderField`. You have two options to customize the for sending
+`authorizationHeaderField`. You have two options to customize to send
 credentials with your requests.
 
 1. Reopen the mixin as in the above solution
