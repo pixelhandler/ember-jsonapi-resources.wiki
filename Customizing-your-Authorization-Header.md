@@ -37,16 +37,15 @@ export default AuthorizationMixin.reopen({
 });
 ```
 
-And include it in your adapter:
+The `AuthorizationMixin` is already included in the `ApplicationAdapter`, so any customize your adapter as needed:
 
 ```
 //app/adapters/proposal.js
 
-import ApplicationAdapter from 'ember-jsonapi-resources/adapters/application';
-import AuthorizationMixin from '../mixins/authorization';
+import ApplicationAdapter from './application';
 import config from '../config/environment';
 
-export default ApplicationAdapter.extend(AuthorizationMixin, {
+export default ApplicationAdapter.extend({
   type: 'proposal',
   url: config.APP.API_HOST +  'proposals'
 });
