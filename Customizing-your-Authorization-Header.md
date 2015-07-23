@@ -12,7 +12,7 @@ manage the HTTP Authorization request-header credentails/token.
 
 See: [Authorization Mixin](Authorization).
 
-The example below should work for using `[ember-simple-auth](http://ember-simple-auth.com)`.
+The example below should work for using [ember-simple-auth](http://ember-simple-auth.com).
 
 In your Ember CLI app use `ember g mixin authorization`; then configure the
 `authorizationHeaderStorageKey` used in your localStorage and also redefine the
