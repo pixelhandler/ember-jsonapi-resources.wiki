@@ -16,6 +16,45 @@ The adapter will call a `cacheResource` methods which my default is a noop, the 
 
 The service cache mixin defines a `cacheLookup` method to retrieve a resource from the service's cache.
 
+## Using the cache
+
+The [default cache handing properties][resource-cache] of a Resource are `cacheDuration` and `isCacheExpired` - the `cacheDuration` property can be set when extending the `Resource` prototype and/or a computed property for `isCacheExpired` may be re-defined. These two properties can be used to determine if the resource instance can be returned from memory (cache) or should be fetched again.
+
+The `cacheLookup` method defined in the the `CacheMixin`, utilized in a Resource's service, returns only **non-expired** resource instances. This method is called when finding related resources.
+
+Think of the use case where a `post` has many `comments`. Those `comments` each have one `commenter`. However the `commenters` may not be unique, some `commenters` may have commented more than once on that same `post`. When the proxied relation of a resource is resolved the proxy will first try find the relation using a `promiseFromCache`, otherwise call `service.findRelated`. This prevents duplicate, redundante and uncessesary requests for data during the process of finding each related item in a has many association.
+
+The Adapter#fetch method always makes a request and will replace the cached resource. If you want to load data from cache use the `store.all` method.
+
+Below is an example model hook in a route that first checks the cache and otherwise fetches the resource from the server.
+
+```javascript
+model(params) {
+  return new Ember.RSVP.Promise(function (resolve, reject) {
+    let found = this.store.all('posts').filter(function (post) {
+      return post.get('id') === params.post_id;
+    });
+    if (found.get('length') > 0) {
+      resolve(found[0]);
+    } else {
+      let options = {
+        id: params.post_id,
+        query: { include: 'author,comments' }
+      };
+      this.store.find('post', options).then(
+        function (post) {
+          resolve(post);
+        },
+        function (error) {
+          reject(error);
+        }
+      );
+    }
+  }.bind(this));
+}
+```
+
+[resource-cache]: https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/models/resource.js#L217-L233
 
 ## Links
 
