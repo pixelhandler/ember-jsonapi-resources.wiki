@@ -17,17 +17,20 @@ The serializer instance has methods to `serialize` and `deserialize` as well as 
 
 ### Attribute Transforms
 
-The convention used by the serializer uses the attribute name first and alternatively
-the type of the attribute to apply any available transform that you define by extending
-the TransformMixin.
+In order to apply any available attribute transformations, the convention used by
+the serializer uses the attribute name first and secondarily the type of the
+attribute that you define by extending the TransformMixin.
 
 A Date type transform is provided. The serializer will look for a method to transform
 like `serializeDateAttribute` and `deserializeDateAttribute` for any attribute with
 setup with attr('date').
 
-You can create per Attribute name transforms as well. The serializer will look us a
-convention to lookup the transform, e.g. `serializeMyAttrNameAttribute` and
-`deserializeMyAttrNameAttribute` setup with `attr('my-attr-name')`.
+You can create per attribute (name) transforms as well. The serializer will look use
+a convention to lookup the transform, e.g. `serializeUpdatedAtAttribute` and
+`deserializeUpdatedAtAttribute` setup with `attr('updated-at', false)` (immutable).
+
+During transformation a method based on the name of the attribute takes
+priority over a transform method based on the type of attribute, e.g. date.
 
 ### Links
 
