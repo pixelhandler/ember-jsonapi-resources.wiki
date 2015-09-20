@@ -9,3 +9,102 @@ needed, and use the type when defining a resource attribute, e.g. attr('array').
 In the `addon/utils` folder the `TransformDateAttribute` class is defined. The
 design is that a transform can be used anywhere in your application, aside for
 (de)serializing JSON between client and server request and responses.
+
+Below is the default `Date` type transform used in combination with the `attr`
+helper, e.g. `attr('date')`.
+
+```js
+/**
+  @module ember-jsonapi-resources
+  @submodule transforms
+**/
+
+import Ember from 'ember';
+import { dateTransform } from 'ember-jsonapi-resources/utils/transforms';
+
+/**
+  A Mixin class for methods to transform resource attributes, includes date
+  attribute methods to serialize and deserialize the date(time) to/from
+  ISO Format for use with `attr('date')`
+
+  Any valid attribute type (string, boolean, number, object, array, date) can
+  be added to your app, just generate a transforms mixin and define other
+  types if needed, and use the type when defining a resource attribute,
+  e.g. attr('array')
+
+  @class TransformsMixin
+*/
+export default Ember.Mixin.create({
+  /**
+    @method serializeDateAttribute
+    @param {Date|String} date
+    @return {String|Null} date value as ISO String for JSON payload, or null
+  */
+  serializeDateAttribute(date) {
+    return dateTransform.serialize(date);
+  },
+
+  /**
+    @method deserializeDateAttribute
+    @param {String} date usually in ISO format, must be a valid argument for Date
+    @return {Date|Null} date value from JSON payload, or null
+  */
+  deserializeDateAttribute(date) {
+    return dateTransform.deserialize(date);
+  }
+});
+```
+
+I like using utilities for transforms so I can use the transform utility anywhere
+in my app, by the serializer or anywhere I need to.
+
+The transforms utility prototype used by the `Date` type transform:
+
+**ember-jsonapi-resources/addon/utils/transforms**
+
+```js
+/**
+  @module ember-jsonapi-resources
+  @submodule utils
+**/
+
+import { isBlank, isType } from 'ember-jsonapi-resources/utils/is';
+
+/**
+  @class TransformDateAttribute
+*/
+class TransformDateAttribute {
+
+  /**
+    @method serialize
+    @param {Date|String} date
+    @return {String|Null} date value as ISO String for JSON payload, or null
+  */
+  serialize(date) {
+    if (isBlank(date) || date === '') {
+      date = null;
+    } else if (isType('date', date)) {
+      date = date.toISOString();
+    } else if (isType('string', date)) {
+      date = new Date(date);
+    }
+    return (date) ? date : null;
+  }
+
+  /**
+    @method deserialize
+    @param {String} date usually in ISO format, must be a valid argument for Date
+    @return {Date|Null} date value from JSON payload, or null
+  */
+  deserialize(date) {
+    if (isBlank(date)) {
+      date = null;
+    } else if (isType('string', date) || isType('number', date)) {
+      date = new Date(date);
+    }
+    return (date) ? date : null;
+  }
+}
+
+export let dateTransform = new TransformDateAttribute();
+```
