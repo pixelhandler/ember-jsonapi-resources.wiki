@@ -28,9 +28,9 @@ class CreateGames < ActiveRecord::Migration
     SQL
 
     enable_extension 'uuid-ossp' unless extension_enabled?('uuid-ossp')
-    create_table :briefs, id: :uuid, default: 'uuid_generate_v4()' do |t|
+    create_table :games, id: :uuid, default: 'uuid_generate_v4()' do |t|
       t.string :name
-      t.column 'status', :active_status
+      t.column 'status', :status
       t.timestamps null: false
     end
   end
