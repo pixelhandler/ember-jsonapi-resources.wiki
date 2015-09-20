@@ -15,16 +15,21 @@ Here is the blueprint for a `resource` (model) prototype:
 
 ```javascript
 import Ember from 'ember';
-import Resource from 'ember-jsonapi-resources/models/resource';
+import Resource from './resource';
 import { attr, hasOne, hasMany } from 'ember-jsonapi-resources/models/resource';
 
 export default Resource.extend({
-  type: '<%= entity %>',
+  type: '<%= resource %>',
   service: Ember.inject.service('<%= resource %>'),
 
   /*
-  title: attr(),
-  date: attr(),
+  title: attr('string'),
+  published: attr('date'),
+  tags: attr('array'),
+  footnotes: attr('object'),
+  revisions: attr()
+  version: attr('number'),
+  "is-approved": attr('boolean'),
 
   author: hasOne('author'),
   comments: hasMany('comments')
@@ -53,9 +58,9 @@ export default Resource.extend({
   type: 'post',
   service: Ember.inject.service('posts'),
 
-  title: attr(),
-  date: attr(),
-  excerpt: attr(),
+  title: attr('string'),
+  date: attr('date'),
+  excerpt: attr('string'),
 
   author: hasOne('author'),
   comments: hasMany('comments')
@@ -73,8 +78,8 @@ export default Resource.extend({
   type: 'author',
   service: Ember.inject.service('authors'),
 
-  name: attr(),
-  email: attr(),
+  name: attr('string'),
+  email: attr('string'),
 
   posts: hasMany('posts')
 });
@@ -91,7 +96,7 @@ export default Resource.extend({
   type: 'comment',
   service: Ember.inject.service('comments'),
 
-  body: attr(),
+  body: attr('string'),
 
   date: Ember.computed('attributes', {
     get() {
@@ -115,8 +120,8 @@ export default Resource.extend({
   type: 'commenter',
   service: Ember.inject.service('commenters'),
 
-  name: attr(),
-  email: attr(),
+  name: attr('string'),
+  email: attr('string'),
   hash: attr(),
 
   comments: hasMany('comments')
