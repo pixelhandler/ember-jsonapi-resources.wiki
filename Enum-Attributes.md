@@ -180,4 +180,5 @@ Define a Transforms mixin to use
 
 ## Discussion
 
-TODO
+See the [Transforms] page for details on how the serializer uses transform utilities you define.
+The serializer expects a specific convention for method names to (de)serialize attributes.
