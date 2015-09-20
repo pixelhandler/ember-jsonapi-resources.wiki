@@ -175,10 +175,40 @@ let statusTransform = new TransformStatusAttribute(STATUS_ENUM);
 export default statusTransform;
 ```
 
-Define a Transforms mixin to use 
+Define a Transforms mixin to use:
 
+```js
+import Ember from 'ember';
+import statusTransform from 'pipeline-app/transforms/active-status';
 
-## Discussion
+/**
+  @class TransformsMixin
+*/
+export default Ember.Mixin.create({
+
+  /**
+    @method serializeStatusAttribute
+    @param {Date|String} [status]
+    @return {String|Null} [status] value for JSON payload, or null
+  */
+  serializeStatusAttribute(activeStatus) {
+    return statusTransform.serialize(activeStatus);
+  },
+
+  /**
+    @method deserializeStatusAttribute
+    @param {String} [status]
+    @return {String|Null} [status] value from JSON payload, or null
+  */
+  deserializeStatusAttribute(activeStatus) {
+    return statusTransform.deserialize(activeStatus);
+  }
+});
+```
 
 See the [Transforms] page for details on how the serializer uses transform utilities you define.
 The serializer expects a specific convention for method names to (de)serialize attributes.
+
+## Discussion
+
+TODO finish …
