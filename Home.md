@@ -26,6 +26,8 @@ You will need a backend that implements the JSON API 1.0 specification. The [JSO
 * [Serializer](Serializer)
 * [Cache Mixin](Cache)
 * [Authorization Mixin](Authorization)
+* [Fetch Mixin](Fetch)
+* [Transforms Mixin](Transforms)
 
 ## Tools
 
