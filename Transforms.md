@@ -6,15 +6,24 @@ Any valid attribute type (string, boolean, number, object, array, date) can be
 added to your app, just generate a transforms mixin and define other types if
 needed, and use the type when defining a resource attribute, e.g. attr('array').
 
+A Date type transform is provided. The serializer will look for a method to transform
+like `serializeDateAttribute` and `deserializeDateAttribute` for any attribute with
+setup with attr('date').
+
 In the `addon/utils` folder the `TransformDateAttribute` class is defined. The
 design is that a transform can be used anywhere in your application, aside for
 (de)serializing JSON between client and server request and responses.
 
-The serializer will look for a method to transform like `serializeDateAttribute`
-and `deserializeDateAttribute` for any attribute with setup with `attr('date')`.
+In order to apply any available attribute transformations, the convention used by
+the serializer uses the attribute name first and secondarily the type of the
+attribute that you define by extending the TransformMixin.
 
-The convention used by the serializer uses the type first then the name of the
-attribute apply any available transform that you add by extending the TransformMixin.
+You can create per attribute (name) transforms as well. The serializer will look use
+a convention to lookup the transform, e.g. `serializeUpdatedAtAttribute` and
+`deserializeUpdatedAtAttribute` setup with `attr('updated-at', false)` (immutable).
+
+During transformation a method based on the name of the attribute takes
+priority over a transform method based on the type of attribute, e.g. date.
 
 Below is the default `Date` type transform used in combination with the `attr`
 helper, e.g. `attr('date')`.
