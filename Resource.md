@@ -133,13 +133,13 @@ export default Resource.extend({
 `attr`, `hasOne`, and `hasMany` all help define a Resource prototype (class). The `attr` help may be called without an argument and supports any type; you may also pass a type to enforce that the attribute is set with the desired type, see above examples. You may set an attribute as immutable as well by passing `false` as the second argument.
 
 ```js
-const immuntable = false;
+const immutable = false;
 export default Resource.extend({
   type: 'things',
   service: Ember.inject.service('things'),
   "name": attr('string'),
-  "created-at": attr('date', immuntable),
-  "updated-at": attr('date', immuntable)
+  "created-at": attr('date', immutable),
+  "updated-at": attr('date', immutable)
 });
 ```
 
