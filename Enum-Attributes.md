@@ -191,8 +191,8 @@ export default Ember.Mixin.create({
     @param {Date|String} [status]
     @return {String|Null} [status] value for JSON payload, or null
   */
-  serializeStatusAttribute(activeStatus) {
-    return statusTransform.serialize(activeStatus);
+  serializeStatusAttribute(status) {
+    return statusTransform.serialize(status);
   },
 
   /**
@@ -200,8 +200,8 @@ export default Ember.Mixin.create({
     @param {String} [status]
     @return {String|Null} [status] value from JSON payload, or null
   */
-  deserializeStatusAttribute(activeStatus) {
-    return statusTransform.deserialize(activeStatus);
+  deserializeStatusAttribute(status) {
+    return statusTransform.deserialize(status);
   }
 });
 ```
