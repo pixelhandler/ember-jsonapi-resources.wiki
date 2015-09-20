@@ -37,9 +37,9 @@ export default Resource.extend({
 });
 ```
 
-The commented out code is an example of how to setup the relationships.
+The commented out code is an example of how to setup the attributes and relationships.
 
-The relationships are async using promise proxy objects. So when a template accesses  the `resource`'s relationship a request is made for the relation.
+For persisted resources, the relationships are async using promise proxy objects. So when a template accesses  the `resource`'s relationship a request is made for the relation. And for new resources, created on the client and not yet persisted there is no promise proxy object/array created for the content of the relationship (see the Working with Relationships section below).
 
 ## Extending `Resource`
 
@@ -127,6 +127,23 @@ export default Resource.extend({
   comments: hasMany('comments')
 });
 ```
+
+### Helpers for defining Attributes
+
+`attr`, `hasOne`, and `hasMany` all help define a Resource prototype (class). The `attr` help may be called without an argument and supports any type; you may also pass a type to enforce that the attribute is set with the desired type, see above examples. You may set an attribute as immutable as well by passing `false` as the second argument.
+
+```js
+const immuntable = false;
+export default Resource.extend({
+  type: 'things',
+  service: Ember.inject.service('things'),
+  "name": attr('string'),
+  "created-at": attr('date', immuntable),
+  "updated-at": attr('date', immuntable)
+});
+```
+
+The relationship helpers `hasOne` and `hasMany` setup the async behavior for fetching related resources using a proxy object/array. And in the case of a new resource with the flag `isNew` set to `true` no proxy for the content of the relationship attributes is created, instead mock objects to temporarily represent the data for the relationship added when creating new records (see the next section, below).
 
 ## Working with Relationships
 
