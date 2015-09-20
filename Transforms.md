@@ -10,6 +10,12 @@ In the `addon/utils` folder the `TransformDateAttribute` class is defined. The
 design is that a transform can be used anywhere in your application, aside for
 (de)serializing JSON between client and server request and responses.
 
+The serializer will look for a method to transform like `serializeDateAttribute`
+and `deserializeDateAttribute` for any attribute with setup with `attr('date')`.
+
+The convention used by the serializer uses the type first then the name of the
+attribute apply any available transform that you add by extending the TransformMixin.
+
 Below is the default `Date` type transform used in combination with the `attr`
 helper, e.g. `attr('date')`.
 
