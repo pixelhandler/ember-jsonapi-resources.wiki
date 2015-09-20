@@ -141,3 +141,290 @@ The methods, such as `updateRelationships`, which operate on the resources relat
 When creating new resources you may only need to use a resource identifier object to pass the type and id(s) to a resources' relationship via the resource methods that operate on relationships.
 
 [resource identifier objects]: http://jsonapi.org/format/#document-resource-identifier-objects
+
+## Polymorphic Relationships
+
+A resource prototype defines relationships with helpers: `hasOne('relation')` and `hasMany('relations')`. To support a polymorphic association create a resource that represents that association and use it's service to fetch resources. 
+
+The dummy app has an example, it uses resources: `employee`, `product` and `pictures`. The `pictures` have an `imageable` relation which can be either an `employee` or `product` resource. There is no model prototype for the `imageable` resources only a service.
+
+The solution to support polymorphic associations does require an specific service that represents the association, this service only utilizes the `findRelated` method and the URLs provided in the relationship objects of the resource.
+
+Below are some of the modules (resources and service) used to utilize a relation/service for a polymorphic association:
+
+**models/employee.js**
+
+```js
+export default Resource.extend({
+  type: 'employees',
+  service: Ember.inject.service('employees'),
+
+  name: attr(),
+
+  pictures: hasMany('pictures')
+});
+```
+
+**models/picture.js**
+
+```js
+export default Resource.extend({
+  type: 'pictures',
+  service: Ember.inject.service('pictures'),
+
+  name: attr(),
+
+  imageable: hasOne('imageable') // polymorphic
+});
+```
+
+**models/product.js**
+
+```js
+export default Resource.extend({
+  type: 'products',
+  service: Ember.inject.service('products'),
+
+  name: attr(),
+
+  pictures: hasMany('pictures')
+});
+```
+**services/imageables.js**
+
+```js
+Adapter.reopenClass({ isServiceFactory: true });
+
+export default Adapter.extend(ServiceCache);
+```
+
+**templates/pictures/detail.hbs**
+
+```hbs
+<p>Name: {{model.name}}</p>
+<p>Imageable: {{model.imageable.name}}</p>
+
+{{outlet}}
+```
+
+Backend examples:  
+- http://guides.rubyonrails.org/association_basics.html#polymorphic-associations
+- https://github.com/cerebris/jsonapi-resources#options (used polymorphic option)
+- Example API I used for the dummy app: https://github.com/pixelhandler/blog-api/compare/polymorphic-example
+
+*Below is a payload for a resource that uses polymorphic associations.*
+
+There are 3 types: `Employee`, `Product`, `Picture`. The `Picture` belongs to an `Imageable` resource (Employees and Products both use a to-many relation for `pictures`).
+
+In the payload below the request is for `/api/v1/pictures?include=imageable` so the 1st 5 of 6 pictures are returned and included are the imaginable types a few products and an employee.
+
+The links under each picture resource's relationships objects have the url which should return the imageable resource regardless of type. E.g. `/api/v1/pictures/5/imageable` may be an `Employee` and `/api/v1/pictures/4/imageable` may be a `Product`.
+
+```js
+{
+  "data": [
+    {
+      "id": "1",
+      "type": "pictures",
+      "links": {
+        "self": "http://localhost:3000/api/v1/pictures/1"
+      },
+      "attributes": {
+        "name": "box of chocolates"
+      },
+      "relationships": {
+        "imageable": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/pictures/1/relationships/imageable",
+            "related": "http://localhost:3000/api/v1/pictures/1/imageable"
+          },
+          "data": {
+            "type": "products",
+            "id": "3"
+          }
+        }
+      }
+    },
+    {
+      "id": "2",
+      "type": "pictures",
+      "links": {
+        "self": "http://localhost:3000/api/v1/pictures/2"
+      },
+      "attributes": {
+        "name": "10 foot candy cane"
+      },
+      "relationships": {
+        "imageable": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/pictures/2/relationships/imageable",
+            "related": "http://localhost:3000/api/v1/pictures/2/imageable"
+          },
+          "data": {
+            "type": "products",
+            "id": "2"
+          }
+        }
+      }
+    },
+    {
+      "id": "3",
+      "type": "pictures",
+      "links": {
+        "self": "http://localhost:3000/api/v1/pictures/3"
+      },
+      "attributes": {
+        "name": "Hot apple fritter"
+      },
+      "relationships": {
+        "imageable": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/pictures/3/relationships/imageable",
+            "related": "http://localhost:3000/api/v1/pictures/3/imageable"
+          },
+          "data": {
+            "type": "products",
+            "id": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "4",
+      "type": "pictures",
+      "links": {
+        "self": "http://localhost:3000/api/v1/pictures/4"
+      },
+      "attributes": {
+        "name": "Boston Creme"
+      },
+      "relationships": {
+        "imageable": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/pictures/4/relationships/imageable",
+            "related": "http://localhost:3000/api/v1/pictures/4/imageable"
+          },
+          "data": {
+            "type": "products",
+            "id": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "5",
+      "type": "pictures",
+      "links": {
+        "self": "http://localhost:3000/api/v1/pictures/5"
+      },
+      "attributes": {
+        "name": "Bill at EmberConf"
+      },
+      "relationships": {
+        "imageable": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/pictures/5/relationships/imageable",
+            "related": "http://localhost:3000/api/v1/pictures/5/imageable"
+          },
+          "data": {
+            "type": "employees",
+            "id": "1"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "3",
+      "type": "products",
+      "links": {
+        "self": "http://localhost:3000/api/v1/products/3"
+      },
+      "attributes": {
+        "name": "Chocolates"
+      },
+      "relationships": {
+        "pictures": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/products/3/relationships/pictures",
+            "related": "http://localhost:3000/api/v1/products/3/pictures"
+          }
+        }
+      }
+    },
+    {
+      "id": "2",
+      "type": "products",
+      "links": {
+        "self": "http://localhost:3000/api/v1/products/2"
+      },
+      "attributes": {
+        "name": "Candy Canes"
+      },
+      "relationships": {
+        "pictures": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/products/2/relationships/pictures",
+            "related": "http://localhost:3000/api/v1/products/2/pictures"
+          }
+        }
+      }
+    },
+    {
+      "id": "1",
+      "type": "products",
+      "links": {
+        "self": "http://localhost:3000/api/v1/products/1"
+      },
+      "attributes": {
+        "name": "Donuts"
+      },
+      "relationships": {
+        "pictures": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/products/1/relationships/pictures",
+            "related": "http://localhost:3000/api/v1/products/1/pictures"
+          }
+        }
+      }
+    },
+    {
+      "id": "1",
+      "type": "employees",
+      "links": {
+        "self": "http://localhost:3000/api/v1/employees/1"
+      },
+      "attributes": {
+        "name": "Bill Heaton"
+      },
+      "relationships": {
+        "pictures": {
+          "links": {
+            "self": "http://localhost:3000/api/v1/employees/1/relationships/pictures",
+            "related": "http://localhost:3000/api/v1/employees/1/pictures"
+          }
+        }
+      }
+    }
+  ],
+  "meta": {
+    "page": {
+      "total": 7,
+      "sort": [
+        {
+          "field": "id",
+          "direction": "asc"
+        }
+      ],
+      "offset": 0,
+      "limit": 5
+    }
+  },
+  "links": {
+    "first": "http://localhost:3000/api/v1/pictures?include=imageable&page%5Blimit%5D=5&page%5Boffset%5D=0",
+    "next": "http://localhost:3000/api/v1/pictures?include=imageable&page%5Blimit%5D=5&page%5Boffset%5D=5",
+    "last": "http://localhost:3000/api/v1/pictures?include=imageable&page%5Blimit%5D=5&page%5Boffset%5D=2"
+  }
+}
+```
