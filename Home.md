@@ -43,3 +43,4 @@ You will need a backend that implements the JSON API 1.0 specification. The [JSO
 * [Buffering Changes](Buffering Changes)
 * [Custom HTTP Authorization](Customizing-your-Authorization-Header)
 * [Singleton Resource](Singleton-Resource)
+* [Enum Attributes](Enum Attributes)
