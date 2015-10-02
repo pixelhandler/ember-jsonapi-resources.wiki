@@ -1,12 +1,17 @@
 ## Problem
 
-Your Resource is persisted with a database that supports Enum types and your API service application supports using Enum attributes on your model, yet JavaScript does not. You would like to support storing a value that your API references as a key yet stores a human readable value for the enum.
+Your Resource is persisted with a database that supports Enum types and your
+API service application supports using Enum attributes on your model, yet
+JavaScript does not. You would like to support storing a value that your API
+references as a key yet stores a human readable value for the enum.
 
 ## Solution
 
-When using the JSONAPI::Resources gem for your JSON API solution you most likely will use Rails and Active Record.
+When using the JSONAPI::Resources gem for your JSON API solution you most
+likely will use Rails and Active Record.
 
-Use an `enum` attribute for the model class, for example in a Ruby on Rails app you model may use:
+Use an `enum` attribute for the model class, for example in a Ruby on Rails
+app you model may use:
 
 ```ruby
 class Game < ActiveRecord::Base
@@ -58,11 +63,16 @@ module Api
 end
 ```
 
-Now your API will send the `status` attribute as snake_case and store your `enum` type Capitalized - `active: 'Active', inactive: 'Inactive'`
+Now your API will send the `status` attribute as snake_case and store your
+`enum` type Capitalized - `active: 'Active', inactive: 'Inactive'`
 
-Your JavaScript (Ember) application will need to use a human readable value for the `status` attribute of your resource. (In this case the lowercase value would work but imagine if the keys were snake case and the stored values used multiple words.)
+Your JavaScript (Ember) application will need to use a human readable value
+for the `status` attribute of your resource. (In this case the lowercase
+value would work but imagine if the keys were snake case and the stored
+values used multiple words.)
 
-Create a Map like utility class that can lookup a value for an object. Here is an example I use:
+Create a Map like utility class that can lookup a value for an object.
+Here is an example I use:
 
 **utils/transform-map.js**
 
@@ -122,7 +132,8 @@ export default class TransformMap {
 }
 ```
 
-I like to create utility objects that I can use as constants in my app. Here is a util for the `status` keys/values:
+I like to create utility objects that I can use as constants in my app. 
+Here is a util for the `status` keys/values:
 
 **utils/constants/status**
 
@@ -136,7 +147,8 @@ Object.freeze(map);
 export default map;
 ```
 
-And use the `status` constant when extend the TransformMap class in a Transform:
+And use the `status` constant when extend the TransformMap class in
+a Transform:
 
 **transforms/status**
 
@@ -206,9 +218,16 @@ export default Ember.Mixin.create({
 });
 ```
 
-See the [Transforms](Transforms) page for details on how the serializer uses transform utilities you define.
-The serializer expects a specific convention for method names to (de)serialize attributes.
+See the [Transforms](Transforms) page for details on how the serializer uses
+transform utilities you define. The serializer expects a specific convention
+for method names to (de)serialize attributes.
 
 ## Discussion
 
-TODO finish …
+Rather than using Transforms only for data (de)serialization, transform modules
+can be use to enforce custom data types in your client application like your
+API server does with it's database, specifically Enum types.
+
+In this example the Rails backend communicates enum data values as strings, in
+snake_case, and the Ember application represents those data values as human
+readable in the same format that the database stores the values. There 
