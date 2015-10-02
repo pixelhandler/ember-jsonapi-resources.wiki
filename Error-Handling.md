@@ -49,7 +49,29 @@ export default Ember.Route.extend({
     });
   }
 });
-
 ```
+
+Other routes in the application for a resource may have nested structures such as:
+
+```js
+Router.map(function() {
+  this.route('posts', { path: '/posts' }, function () {
+    this.route('list', { path: '/' });
+    this.route('detail', { path: '/:post_id' });
+    this.route('edit', { path: '/:post_id/edit' });
+    this.route('new');
+  });
+  this.route('not-found', { path: '/*path' });
+});
+```
+
+The `Ember.Route` prototype for `PostsRoute`, `PostsListRoute`, `PostsDetailRoute`,
+`PostsEditRoute`, and `PostsNewRoute` to NOT need to define their own `error` action,
+instead the `ApplicationRoute` can handle errors. This does support throwing errors
+by your application code as well.
+
+You can handle the `error` action wherever you
+choose, at the top route a general purpose handler is ideal for notifications that
+can be presented in the application template.
 
 ## Discussion
