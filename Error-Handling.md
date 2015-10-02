@@ -157,3 +157,20 @@ For the [404] Not Found template…
 [404]: http://httpstatus.es/404
 
 ## Discussion
+
+The `ApplicationRoute` `error` action handler can be used to catch and handle various
+errors and delegate the displaying of the errors to the ApplicationController and
+accompanying HTMLBars application template.
+
+Perhaps another route and template can be added to handle a 500 page as well.
+
+In the Ember JSONAPI Resources addon a [FetchMixin] defines error types for:
+
+* `ServerError` - handles 50x
+* `ClientError` - handles 40x
+* `FetchError` (default failure) - handles 30x
+
+The error objects thrown by the server for a resource includes the error code. You can
+use the codes to determine how to present the error notification or use the error type.
+
+[FetchMixin]: https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/mixins/fetch.js#L156-L184
