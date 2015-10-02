@@ -206,7 +206,7 @@ export default Ember.Mixin.create({
 });
 ```
 
-See the [Transforms] page for details on how the serializer uses transform utilities you define.
+See the [Transforms](Transforms) page for details on how the serializer uses transform utilities you define.
 The serializer expects a specific convention for method names to (de)serialize attributes.
 
 ## Discussion
