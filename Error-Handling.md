@@ -74,4 +74,65 @@ You can handle the `error` action wherever you
 choose, at the top route a general purpose handler is ideal for notifications that
 can be presented in the application template.
 
+Below is the `ApplicationController` prototype that manages the `errors` and
+`errorMessage` properties and also formats server error responses for an
+Unprocessable Entity [422] response.
+
+```js
+import Ember from 'ember';
+const { computed, Controller } = Ember;
+
+/**
+  @class ApplicationController
+  @extends Ember.Controller
+*/
+export default Controller.extend({
+
+  /**
+    @property {Array} errors
+  */
+  errors: null,
+
+  /**
+    @property {String} errorMessage
+  */
+  errorMessage: null,
+
+  actions: {
+    /**
+      @method [actions.dismissErrorMessage]
+    */
+    dismissErrorMessage() {
+      this.setProperties({
+        'errorMessage': null,
+        'errors': null
+      });
+    }
+  },
+
+  /**
+    @property {String} unprocessableEntities - computed from errors, error code: 100
+  */
+  unprocessableEntities: computed('errors', function() {
+    let errors = this.get('errors');
+    let fields;
+    if (errors && errors.length > 0) {
+      // See https://github.com/cerebris/jsonapi-resources#error-codes
+      errors = errors.filterBy('code', 100);
+      fields = errors.map(function(error) {
+        let paths = error.source.pointer.split('/');
+        let attr = paths[paths.length - 1].split('_');
+        attr = attr.map(function(str) {
+          return Ember.String.capitalize(str);
+        });
+        return attr.join(' ');
+      });
+    }
+    return (!fields) ? '' : 'Invalid fields: ' + fields.join(', ') + '.';
+  })
+});
+```
+
+[422]: http://httpstatus.es/422
+
 ## Discussion
