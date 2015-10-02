@@ -229,5 +229,7 @@ can be use to enforce custom data types in your client application like your
 API server does with it's database, specifically Enum types.
 
 In this example the Rails backend communicates enum data values as strings, in
-snake_case, and the Ember application represents those data values as human
-readable in the same format that the database stores the values. There 
+snake_case. And, the Ember application presents those data values in a human
+readable format; the same format that the database stores the values. There is
+some duplication in defining the types on both the backend and in the client
+application in order to provide consistency where representing the custom types.
