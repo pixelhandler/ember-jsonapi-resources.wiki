@@ -144,6 +144,16 @@ And in the application template include a condition for displaying the errors:
   {{/if}}
 ```
 
+For the [404] Not Found template…
+
+```has
+<h1>Page Not Found</h1>
+<p>
+  Please try another Url, there is nothing here :|
+</p>
+```
+
 [422]: http://httpstatus.es/422
+[404]: http://httpstatus.es/404
 
 ## Discussion
