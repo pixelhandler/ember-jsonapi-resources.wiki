@@ -133,6 +133,17 @@ export default Controller.extend({
 });
 ```
 
+And in the application template include a condition for displaying the errors:
+
+```hbs
+  {{#if errorMessage}}
+    <button class="error-message u-full-width" {{action 'dismissErrorMessage'}}>
+      <div class='u-pull-right'>X</div>
+      {{errorMessage}} - {{unprocessableEntities}}
+    </button>
+  {{/if}}
+```
+
 [422]: http://httpstatus.es/422
 
 ## Discussion
