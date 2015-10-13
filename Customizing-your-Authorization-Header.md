@@ -37,7 +37,8 @@ export default AuthorizationMixin.reopen({
 });
 ```
 
-The `AuthorizationMixin` is already included in the `ApplicationAdapter`, so any customize your adapter as needed:
+The `AuthorizationMixin` is already included in the `ApplicationAdapter`, so 
+you may also customize your adapter as needed:
 
 ```
 //app/adapters/proposal.js
