@@ -20,7 +20,7 @@ The arguments are passed to the `jsonapi-model` blueprint so that `attr`,
     ember generate jsonapi-resource article title:string version:number author:has-one:user
 
 If you are using the pod file structure in your ember-cli project use the `--pod`
-arguement with your generator
+argument with your generator
 
     ember generate jsonapi-resource user name:string articles:has-many:articles --pod
 
