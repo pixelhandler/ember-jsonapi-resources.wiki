@@ -51,6 +51,26 @@ export default Ember.Route.extend({
 });
 ```
 
+Specific routes may also listen for the `resourceError` event which is triggered when catching an error in the `updateResource()` method of an adapter. In the example below you could use `this.send` to send the error to that route's error action handler or via the bubbling behavior to the application route's error action; or just `throw resp;` to re-throw the error.
+
+```js
+/**
+  @class PostRoute
+  @extends Ember.Route
+*/
+export default Ember.Route.extend({
+  initEvents: Ember.on('init', function() {
+    let service = this.get('store.posts');
+    if (service) {
+      service.on('resourceError', this, function (resp) { this.send('error', resp); });
+    }
+  })
+});
+```
+
+If an error is caught it can be re-thrown, if you want to use either the route's `error` action or the route's `error` sub-state (they only seem to work independently) you can define a route-name`-error` route to handle the route's error stub-state and use the `setupController(controller, error)` hook of the error substate which receives the error as the model. (So, you can setup the controller for the template to display those errors.)
+
+
 Other routes in the application for a resource may have nested structures such as:
 
 ```js
