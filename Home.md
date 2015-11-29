@@ -2,8 +2,9 @@
 
 The wiki section of this repo is a guide for using the ember-jsonapi-resources addon. The test application code is referenced as a practical example to using this lightweight data persistence library for an Ember.js App build with Ember CLI that communicates with an API following the JSON API 1.0 specification. 
 
-- For general info about the project see the [README](https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/README.md)
-- And for the backstory: [My Battle with Data Persistence in Ember Apps](http://pixelhandler.com/posts/my-battle-with-data-persistence-in-ember-apps)
+- For general information see the [ember-jsonapi-resources.com](http://ember-jsonapi-resources.com) website
+- For contributing to the project see the [README](https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/README.md)
+- And, for the backstory: [My Battle with Data Persistence in Ember Apps](http://pixelhandler.com/posts/my-battle-with-data-persistence-in-ember-apps)
 
 ## About the project
 
