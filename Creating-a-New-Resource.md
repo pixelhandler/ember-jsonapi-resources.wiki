@@ -10,7 +10,7 @@ Here is an example methods for the `model` hook which uses a resource factory ob
 
 ```javascript
   model() {
-    return this.container.lookup('model:posts').create({
+    return this.container.lookupFactory('model:post').create({
       isNew: true,
       attributes: { date: new Date() }
     });
