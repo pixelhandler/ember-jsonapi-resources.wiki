@@ -193,4 +193,8 @@ In the Ember JSONAPI Resources addon a [FetchMixin] defines error types for:
 The error objects thrown by the server for a resource includes the error code. You can
 use the codes to determine how to present the error notification or use the error type.
 
+There is however a catch to using the route's error action, by doing so the route error
+sub-states are not used. An alternative solution would be to not use the route error action
+and instead use the route error sub-states and with error templates.
+
 [FetchMixin]: https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/mixins/fetch.js#L156-L184
