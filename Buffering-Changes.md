@@ -8,8 +8,12 @@ When a resource is given to a form template the input fields my be bound to the 
 focusOut() {
   if (!this.get('isNew')) {
     this.get('resource').applyChanges();
+    this.set('isEditing', false);
+    this.get('on-edit')(this.get('post')).finally(function() {
+      this.set('isEditing', true);
+    }.bind(this));
   }
-},
+}
 ```
 
 * Defer the changes when creating a new resource using actions:
@@ -27,6 +31,12 @@ actions: {
     this.get('resource').discardChanges();
     this.sendAction('on-cancel');
     return false;
+  },
+  update(model) {
+    return this.store.updateResource('posts', model).catch(function(err) {
+      Ember.Logger.error(err);
+      model.rollback();
+    });
   }
 }
 ```
@@ -37,7 +47,7 @@ actions: {
 <p>
   <strong>Edit a Blog Post</strong>
 </p>
-{{form-post post=model isNew=model.isNew}}
+{{form-post post=model isNew=model.isNew on-edit=(action "update")}}
 ```
 
 ```hbs
