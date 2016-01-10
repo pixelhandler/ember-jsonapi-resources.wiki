@@ -16,31 +16,18 @@ Here is the blueprint for a `resource` (model) prototype:
 
 ```javascript
 import Ember from 'ember';
-import Resource from './resource';
+import Resource from '<%= resourcePath %>';
 import { attr, hasOne, hasMany } from 'ember-jsonapi-resources/models/resource';
 
 export default Resource.extend({
   type: '<%= resource %>',
   service: Ember.inject.service('<%= resource %>'),
 
-  /*
-  title: attr('string'),
-  published: attr('date'),
-  tags: attr('array'),
-  footnotes: attr('object'),
-  revisions: attr()
-  version: attr('number'),
-  "is-approved": attr('boolean'),
-
-  author: hasOne('author'),
-  comments: hasMany('comments')
-  */
+  <%= attrs %>
 });
 ```
 
-The commented out code is an example of how to setup the attributes and relationships.
-
-For persisted resources, the relationships are async using promise proxy objects. So when a template accesses  the `resource`'s relationship a request is made for the relation. And for new resources, created on the client and not yet persisted there is no promise proxy object/array created for the content of the relationship (see the Working with Relationships section below).
+The relationships are async using promise proxy objects, to create relations use the `hasOne` or `hasMany` helper (see examples below under "Extending". So when a template accesses  the `resource`'s relationship a request is made for the relation. And for new resources, created on the client and not yet persisted there is no promise proxy object/array created for the content of the relationship (see the Working with Relationships section below).
 
 A Resource class to create JSON API resource objects. This is abstract, first define a prototype using Resource.extend({ type: entity }). Model prototypes are registered in the container as factories, they use the options: { instantiate: false, singleton: false }. So, to create a model instance use the owner API or the container to lookup the factory, for example:
 
