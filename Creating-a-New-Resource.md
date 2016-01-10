@@ -10,7 +10,8 @@ Here is an example methods for the `model` hook which uses a resource factory ob
 
 ```javascript
   model() {
-    return this.container.lookupFactory('model:post').create({
+    let owner = Ember.getOwner(this) || this.container;
+    return owner.lookup('model:post').create({
       isNew: true,
       attributes: { date: new Date() }
     });
