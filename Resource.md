@@ -8,6 +8,7 @@ The related objects of a resource are setup using helpers `hasOne` and `hasMany`
 
 - [source code](https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/models/resource.js)
 - [generated docs](http://pixelhandler.github.io/ember-jsonapi-resources/docs/classes/Resource.html)
+- [JSON API Spec for Resource Objects](http://jsonapi.org/format/#document-resource-objects)
 
 ## Blueprint
 
@@ -40,6 +41,13 @@ export default Resource.extend({
 The commented out code is an example of how to setup the attributes and relationships.
 
 For persisted resources, the relationships are async using promise proxy objects. So when a template accesses  the `resource`'s relationship a request is made for the relation. And for new resources, created on the client and not yet persisted there is no promise proxy object/array created for the content of the relationship (see the Working with Relationships section below).
+
+A Resource class to create JSON API resource objects. This is abstract, first define a prototype using Resource.extend({ type: entity }). Model prototypes are registered in the container as factories, they use the options: { instantiate: false, singleton: false }. So, to create a model instance use the owner API or the container to lookup the factory, for example:
+
+```javascript
+let owner = Ember.getOwner(this) || this.container;
+owner.lookup('model:entity').create({ attributes: { key: value } });
+```javascript
 
 ## Extending `Resource`
 
