@@ -34,7 +34,7 @@ A Resource class to create JSON API resource objects. This is abstract, first de
 ```javascript
 let owner = Ember.getOwner(this) || this.container;
 owner.lookup('model:entity').create({ attributes: { key: value } });
-```javascript
+```
 
 ## Extending `Resource`
 
