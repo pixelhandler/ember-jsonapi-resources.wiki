@@ -74,7 +74,9 @@ values used multiple words.)
 Create a Map like utility class that can lookup a value for an object.
 Here is an example I use:
 
-**utils/transform-map.js**
+**[utils/transform-map.js]**
+
+[utils/transform-map.js]: https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/utils/transform-map.js
 
 ```js
 import { isBlank, isType } from 'ember-jsonapi-resources/utils/is';
@@ -132,86 +134,71 @@ export default class TransformMap {
 }
 ```
 
-I like to create utility objects that I can use as constants in my app. 
+I like to create utility objects that I can use as dictionaries in my app. 
 Here is a util for the `status` keys/values:
 
-**utils/constants/status**
+**utils/dictionaries/status**
+
+To generate a dictionary use a blueprint:
+
+    ember g jsonapi-dictionary status active:Active inactive:Inactive
 
 ```js
 // Map of status enum values
-let map = Object.create(null);
-map.active = 'Active';
-map.inactive = 'Inactive';
-Object.freeze(map);
+const dictionary = Object.create(null);
 
-export default map;
+dictionary["active"] = "Active";
+dictionary["inactive"] = "Inactive";
+
+export default Object.freeze(dictionary);
 ```
 
 And use the `status` constant when extend the TransformMap class in
 a Transform:
 
+To generate a value transform object that uses the (util) dictionary:
+
+    ember g jsonapi-transform status
+
 **transforms/status**
 
 ```js
-import TransformMap from 'your-app/utils/transform-map';
-import STATUS_ENUM from 'your-app/utils/constants/status';
+import TransformMap from 'ember-jsonapi-resources/utils/transform-map';
+import dictionary from '../utils/dictionaries/status';
 
-/**
-  @class TransformStatusAttribute
-  @extends TransformMap
-  @constructor
-*/
 class TransformStatusAttribute extends TransformMap {
 
-  /**
-    @method serialize
-    @param {String} [status] name
-    @return {String|Null} [status] name or null
-  */
-  serialize(status) {
-    return this.lookup(status, 'values');
+  deserialize(serialized) {
+    return this.lookup(serialized);
   }
 
-  /**
-    @method deserialize
-    @param {String} [status] name
-    @return {String|Null} [status] name or null
-  */
-  deserialize(status) {
-    return this.lookup(status);
+  serialize(deserialized) {
+    return this.lookup(deserialized, 'values');
   }
+
 }
 
-let statusTransform = new TransformStatusAttribute(STATUS_ENUM);
-
-export default statusTransform;
+export default new TransformStatusAttribute(dictionary);
 ```
 
 Define a Transforms mixin to use:
 
+(No generator for this part yet)
+
+
 ```js
 import Ember from 'ember';
-import statusTransform from 'pipeline-app/transforms/active-status';
+import statusTransform from 'app-name/transforms/status';
 
 /**
   @class TransformsMixin
 */
 export default Ember.Mixin.create({
 
-  /**
-    @method serializeStatusAttribute
-    @param {Date|String} [status]
-    @return {String|Null} [status] value for JSON payload, or null
-  */
   serializeStatusAttribute(status) {
     return statusTransform.serialize(status);
   },
 
-  /**
-    @method deserializeStatusAttribute
-    @param {String} [status]
-    @return {String|Null} [status] value from JSON payload, or null
-  */
   deserializeStatusAttribute(status) {
     return statusTransform.deserialize(status);
   }
