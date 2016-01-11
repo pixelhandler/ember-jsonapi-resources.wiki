@@ -1,6 +1,6 @@
-A Mixin class for methods to transform `Resource` attributes, it defines `date`
-attribute methods to `serialize` and `deserialize` the date(time) to and from
-ISO Format for use with `attr('date')`.
+A Mixin class for methods to transform `Resource` attribute values, it defines
+`date` attribute methods to `serialize` and `deserialize` the date(time) to and
+from ISO Format for use with `attr('date')`.
 
 Any valid attribute type (string, boolean, number, object, array, date) can be
 added to your app, just generate a transforms mixin and define other types if
@@ -114,3 +114,11 @@ class TransformDateAttribute {
 
 export let dateTransform = new TransformDateAttribute();
 ```
+
+If you are using JSONAPI::Resources, you may have [Value Formatters], in use.
+In this library The nomenclature is slightly different, "transforms" are the same as
+value formatters but indented for general use. Ember Data has a `Transform` feature
+as well. In this library a transform is the object that defines the client-side value
+formatting for your Resource attributes via `serialize` and `deserialize` functions.
+
+[Value Formatters]: https://github.com/cerebris/jsonapi-resources#value-formatters
