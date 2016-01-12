@@ -132,3 +132,60 @@ Example workflow for adding a custom transform for the status attribute of a pos
     ember g jsonapi-dictionary status active:Active pending:Pending archived:Archive
     ember g jsonapi-transform status
     ember g jsonapi-transform-mixin post status
+
+The generated `app/utils/dictionaries/status.js` file:
+
+```javascript
+const dictionary = Object.create(null);
+
+dictionary["active"] = "Active";
+dictionary["pending"] = "Pending";
+dictionary["archived"] = "Archive";
+
+export default Object.freeze(dictionary);
+```
+
+The generated `app/transforms/status.js` file:
+
+```javascript
+```
+
+The generated `app/mixins/post-transforms.js` file:
+
+```javascript
+import Ember from 'ember';
+import statusTransform from '../transforms/status';
+
+export default Ember.Mixin.create({
+
+  deserializeStatusAttribute(serialized) {
+    return statusTransform.deserialize(serialized);
+  },
+
+  serializeStatusAttribute(deserialized) {
+    return statusTransform.serialize(deserialized);
+  }
+
+});
+```
+
+To add the transform to a `PostSerializer` just add the mixin to the serializer generated
+when you created your resource (`ember g jsonapi-resource post title:string body:string status:string`)
+
+The generated `appx/serializers/post.js` file:
+
+```javascript
+import ApplicationSerializer from './application';
+
+export default ApplicationSerializer.extend({
+});
+```
+
+…will need to be manually updated like so:
+
+```javascript
+import ApplicationSerializer from './application';
+import PostTransformsMixin from '../mixins/post-transforms.js'
+
+export default ApplicationSerializer.extend(PostTransformsMixin);
+```
