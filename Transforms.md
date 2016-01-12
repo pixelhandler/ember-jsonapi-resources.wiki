@@ -148,6 +148,22 @@ export default Object.freeze(dictionary);
 The generated `app/transforms/status.js` file:
 
 ```javascript
+import TransformMap from 'ember-jsonapi-resources/utils/transform-map';
+import dictionary from '../utils/dictionaries/status';
+
+class TransformStatusAttribute extends TransformMap {
+
+  deserialize(serialized) {
+    return this.lookup(serialized);
+  }
+
+  serialize(deserialized) {
+    return this.lookup(deserialized, 'values');
+  }
+
+}
+
+export default new TransformStatusAttribute(dictionary);
 ```
 
 The generated `app/mixins/post-transforms.js` file:
