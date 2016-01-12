@@ -122,3 +122,13 @@ as well. In this library a transform is the object that defines the client-side 
 formatting for your Resource attributes via `serialize` and `deserialize` functions.
 
 [Value Formatters]: https://github.com/cerebris/jsonapi-resources#value-formatters
+
+## Generator
+
+The `jsonapi-transform-mixin` generates a mixin to use with your serializer for specific attributes that you have transform objects for.
+
+Example workflow for adding a custom transform for the status attribute of a post resource (model):
+
+    ember g jsonapi-dictionary status active:Active pending:Pending archived:Archive
+    ember g jsonapi-transform status
+    ember g jsonapi-transform-mixin post status
