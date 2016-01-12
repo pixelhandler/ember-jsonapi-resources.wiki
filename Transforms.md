@@ -223,4 +223,4 @@ Or, if you want do set a value for a new model using the first value as the defa
 
     statusTransform.values[0]
 
-See the [Enum-Attributes] cookbook page for an use case for an enum type. 
+See the [Enum Attributes][Enum-Attributes] cookbook page for an use case for an enum type. 
