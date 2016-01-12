@@ -205,3 +205,20 @@ import PostTransformsMixin from '../mixins/post-transforms.js'
 
 export default ApplicationSerializer.extend(PostTransformsMixin);
 ```
+
+## Use Anywhere
+
+You can use a transform object anywhere in your code, aside from a mixin in your serializer. 
+
+Perhaps you want to have a dropdown for a form field that has only the values you defined in
+a dictionary util and also a transform (for that dictionary object). Just import the transform.
+
+    import statusTransform from '../transforms/status';
+
+Then in a form component you have the list of values for your dropdown using:
+
+    statusTransform.values
+
+Or, if you want do set a value for a new model using the first value as the default:
+
+    statusTransform.values[0]
