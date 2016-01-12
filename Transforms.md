@@ -222,3 +222,5 @@ Then in a form component you have the list of values for your dropdown using:
 Or, if you want do set a value for a new model using the first value as the default:
 
     statusTransform.values[0]
+
+See the [Enum-Attributes] cookbook page for an use case for an enum type. 
