@@ -181,10 +181,9 @@ class TransformStatusAttribute extends TransformMap {
 export default new TransformStatusAttribute(dictionary);
 ```
 
-Define a Transforms mixin to use:
+Define a Transforms mixin:
 
-(No generator for this part yet)
-
+See the [Transforms](Transforms) for an example of using the `jsonapi-transform-mixin` generator.
 
 ```js
 import Ember from 'ember';
@@ -195,12 +194,12 @@ import statusTransform from 'app-name/transforms/status';
 */
 export default Ember.Mixin.create({
 
-  serializeStatusAttribute(status) {
-    return statusTransform.serialize(status);
+  serializeStatusAttribute(deserialized) {
+    return statusTransform.serialize(deserialized);
   },
 
-  deserializeStatusAttribute(status) {
-    return statusTransform.deserialize(status);
+  deserializeStatusAttribute(serialized) {
+    return statusTransform.deserialize(serialized);
   }
 });
 ```
