@@ -18,7 +18,7 @@ Depending oh how you would like to handler an error you can choose either an `er
 substate or an action to handle the `error` event. Using both an action and a
 substate will not work.
 
-### Handing the `error` event with a route `action`
+### Handing an `error` Event with a Route `action`
 
 In this scenario `error` substates will not be used, instead the `error` action
 of an `Ember.Route` will be used to respond to the error.
@@ -195,10 +195,11 @@ For the [404] Not Found template…
 </p>
 ```
 
-### Handing failure using route `error` substates
+### Handling Failure Using Route `error` Substates
 
-In this scenario `error` actions will not be used, instead the `error` substate
-of an `Ember.Route` will be used to respond to the error.
+In this scenario `error` actions will not be primarily used, instead the `error`
+substate of an `Ember.Route` will be used to respond to the errors. The `error`
+action will be used secondarily using `send('error')` after a failed update.
 
 The ember-jsonapi-resources addon has a example "test" app, see [jr-test]. This
 test app includes example code for using `error` substates to handle various
@@ -428,7 +429,7 @@ import ApplicationErrorsMixin from 'jr-test/mixins/application-errors';
 
 export default Ember.Route.extend(ApplicationErrorsMixin, {
   model(params) {
-    return this.store.find('posts', params.post_id);
+    return this.store.find('posts', params.edit_id);
   },
 
   setupController(controller, model) {
@@ -446,19 +447,16 @@ export default Ember.Route.extend(ApplicationErrorsMixin, {
       })
       .catch(function(error) {
         model.rollback();
-        this.handleUpdateError(error);
+        this.send('error', error);
       }.bind(this));
-    }
-  },
+    },
 
-  handleUpdateError(error) {
-    let doTransitionToError = true;
-    if (error.code === 422 || error.code === 400) {
-      doTransitionToError = false;
-      this.handleApplicationError(error);
-    }
-    if (doTransitionToError) {
-      this.intermediateTransitionTo('admin.edit_error', error);
+    error(error) {
+      if (error.code === 422 || error.code === 400) {
+        this.handleApplicationError(error);
+      } else {
+        this.intermediateTransitionTo('admin.edit_error', error);
+      }
     }
   }
 });
@@ -524,7 +522,6 @@ to the application error substate use `application_error` like so:
 `this.intermediateTransitionTo('application_error', err)`, or to a nested substate:
 `this.intermediateTransitionTo('admin.edit_error', err)`.
 
-
 ## Discussion
 
 The `ApplicationRoute` `error` action handler can be used to catch and handle various
@@ -533,6 +530,15 @@ accompanying HTMLBars application template.
 
 Or, an `applicaton_error` substate with an `applicaton-error` template may handle
 route `error` events.
+
+Also, you may combine both `error` substates and `error` action handling strategies
+in a creative way my sending the `error` event when the error occurs as the result
+of another action; instead of by a model hook method, e.g. `model`, `beforeModel`,
+`afterModel`, etc.
+
+I favor the second solution using `error` substates as the primary strategy for
+fault tolerance in an ember application. I also like the fact that the `error`
+action may be utilized creatively as a secondary strategy.
 
 In the Ember JSONAPI Resources addon a [FetchMixin] defines error types for:
 
@@ -568,6 +574,9 @@ the route, e.g. `this.send('error', resp);`
 (One caveat - the current state of using an acceptance test for an error substate
 is that the test may fail. Any error may cause your test adapter to fail the test.
 See [12791].)
+
+The ember-jsonapi-resources addon uses custom error objects to make fault tolerance
+first class in your ember application.
 
 ### Links
 
