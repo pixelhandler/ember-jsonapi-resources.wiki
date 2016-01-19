@@ -3,7 +3,10 @@
 Handing data persistence operations (CRUD: create, read, update, delete) between
 your Ember (client) application and API server requires fault tolerance. The app
 needs to notify users of relevant error responses and how to recover from various
-error conditions, e.g. 40x, 50x errors.
+error conditions, e.g. API server error responses.
+
+Handling JSON API error responses for HTTP status codes 400, 404, 422, 500, 502,
+302, etc. should be first class in the application code.
 
 ## Solution
 
