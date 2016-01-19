@@ -201,24 +201,24 @@ In this scenario `error` actions will not be used, instead the `error` substate
 of an `Ember.Route` will be used to respond to the error.
 
 The ember-jsonapi-resources addon has a example "test" app, see [jr-test]. This
-test app include example code for using `error` substates to handle various
+test app includes example code for using `error` substates to handle various
 responses, i.e. [500], [400], [404], [422].
 
-At the top level where all `error` events bubble to is the application route. An
-`application_error` substate can be added using a combination of both an
-`application-error` route and `application-error` template. You could just use the
-template if you only display the `error.message` and have no need to use a condition
-to set a title on the template.
+At the top level, where all `error` events bubble to, is the `ApplicationRoute`.
+An `application_error` substate can be added using a combination of both an
+`application-error` route and `application-error` template. If you only display
+the `error.message` and have no need to use a condition to set a title on the
+template, then you could use the template alone (without an error route substate).
 
 The application error tempate below handles any error thrown by a route that is
-not handled by a clild route (leaf) substate.
+not handled by a child route's `error` substate.
 
 The **app/router.js** file will not need any error routes added, they are built-in.
 
 Since the `model` is passed to the `setupController(controller, error)` hook,
 the `error.message` property can be rendered to notify the user of the error.
 
-*app/templates/application-error.hbs**
+**app/templates/application-error.hbs**
 
 ```hbs
 <h1>Oops, the app is borked…</h1>
@@ -226,10 +226,10 @@ the `error.message` property can be rendered to notify the user of the error.
 ```
 
 Alternatively, when a substate is not used to display an error notification,
-your application template can have display any messages that you set on the
+your application template can display any messages that you set on the
 application controller; e.g. `errorMessage` and `errorDetails`.
 
-*app/templates/application.hbs**
+**app/templates/application.hbs**
 
 ```hbs
 {{#if errorMessage}}
@@ -241,12 +241,12 @@ application controller; e.g. `errorMessage` and `errorDetails`.
 {{outlet}}
 ```
 
-If you want to vary the error display of the error substate template, use the
-`setupController` hook to set a `title` property for the template.
+If you want to vary the error notification text of the error substate template,
+use the `setupController` hook to set a `title` property for the template.
 
-In a route below the application, e.g. the `PostRoute` an error substate can be
-used to branch the display of the title to differentiate between a "client" and
-"server" error like so:
+In a route (below the application), e.g. the `PostRoute`, an error substate can
+be used to branch the display of the title to differentiate between a **client**
+and **server** error like so:
 
 **app/templates/post-error.hbs**
 
@@ -254,6 +254,9 @@ used to branch the display of the title to differentiate between a "client" and
 <h1>{{title}}</h1>
 <p>{{model.message}}</p>
 ```
+
+The `title` attribute of the controller is used in the above template. It is
+customized depending on the error code.
 
 **app/routes/post-error.js**
 
@@ -304,12 +307,12 @@ export default Ember.Route.extend({
 The `application_error` substate will be used to display any [500] errors, or
 a [404] error. However, in the case of a specific client error like [400] or [422]
 that your application should handle without making a transition, conditions will
-need to be added to branch the behavior between using substates and the application
-error template.
+need to be added to branch the behavior between using `error` substates and the
+application `error` template.
 
-If you use any nested routes, for example - post/admin/edit and post/admin/create
-you can defined specific at that level in the route structure, (below the application's
-default error handing)
+If you use any nested routes, for example - **admin/edit** and **admin/create**
+you can define specific error substates at that level in the route structure,
+(below the application's default error handing).
 
 **app/templates/admin/edit-error.hbs**
 
@@ -318,20 +321,21 @@ default error handing)
 <p>{{model.message}}</p>
 ```
 
-Notice it's the same as the 'post-error.hbs' template above. The post error handles
-non-admin errors and the "/admin/" directory is specically for managing content.
+Notice the template above is the same as the 'post-error.hbs' template. The post
+`error` template handles the display of non-admin errors; the "/admin/" directory
+is used for managing content (editing and creating resources).
 
-* See the [jr-test route.js] file for the route hierarchy of this example solution.
+* See the [jr-test route.js] file for the route hierarchy used in this solution.
 
-To assit with testing the error substates - I set the `PostController` of the
+To assit with testing the `error` substates - I set the `PostController` of the
 backend (API) to respond with an error. This is the repo for the API application:
-[blog-api] using a branch 'ember-jsonapi-resources-testing'. And the commented
+[blog-api] using a branch 'ember-jsonapi-resources-testing'. See the commented
 code I used to send [error responses].
 
-Using the `setupController` hook to branch setting a title property as well as
-using a *warning* for a condition that should not be handled by a transition. It
-can be helpful during development to log the error conditions so that you can build
-a solution around the desired user experience.
+I used the `setupController` hook to set a relevant `title` for the notification
+and used a console *warning* for a condition that should not be handled by a
+transition. In an effort to build a solution for the desired user experience,
+it can be helpful to log the error conditions.
 
 **app/routes/admin/edit-error.js**
 
@@ -368,7 +372,7 @@ resource endpoint.
 ```
 
 The action is triggered after the user exists the field, this prevents a flood
-of updates on every keystroke - from binding a model property to a form input.
+of updates from every keystroke - caused from binding a model property to an input.
 
 **app/components/form-post.js**
 
@@ -403,17 +407,17 @@ export default Ember.Component.extend({
 ```
 
 The `admin.edit` route responds to the actions send by the form component. After
-the API request is made successfully the callback function sent with the action
+the API request is made successfully, the `callback` function, sent with the action,
 is called. Or, an error may be caught by the failed promise.
 
-In the case of an error the changes to the model are rolled back and the error
+In the case of an error, the changes to the model are rolled back and the error
 response is handled by the route. It depends on the error code whether or not
-a transition will be made to an error substate. When an error is not thrown by
-a route model hook then a transition needs to be made explicitly via `catch`.
+a transition will be made to an `error` substate. When an error is not thrown by
+a route's model hook, then a transition needs to be made explicitly via `catch`.
 
-In the example below, it would be a bad experience to transition away from the
-admin form the user is editing due to a client error such as "Bad Request" [400],
-or an "Unprocessable Entity" [422]. Instead error properties are set on the
+In the example below, it may be a bad user experience to transition away from the
+admin form the user is editing - due to a client error (such as "Bad Request" [400],
+or an "Unprocessable Entity" [422]). Instead, error properties are set on the
 application controller which results in a dismissible error notification.
 
 **app/routes/admin/edit.js**
@@ -460,10 +464,10 @@ export default Ember.Route.extend(ApplicationErrorsMixin, {
 });
 ```
 
-The method `handleApplicationError` comes from a mixin so that both the *admin/edit*
-and *admin/create* routes can use the same behavior.
+So that both the *admin/edit* and *admin/create* routes can use the same behavior,
+the method `handleApplicationError` is defined in a mixin.
 
-This mixin can is used to parse the error responses into a specific error details.
+This mixin is used to parse the error responses and format error details.
 
 **app/mixins/application-errors.js**
 
@@ -506,28 +510,29 @@ export default Ember.Mixin.create({
 });
 ```
 
-For the *admin/create* route no error substate template was needed. For handling
-[500] errors the parent application error substate will be used. And for
-handling [400] or [422] responses it makes sense to display the errors in-context
-without making a transition to a substate. The only reason the `admin.edit_error`
-subsate uses the `admin/edit/error.hbs` template is to deal with a [404] and a [500]
-response. That is not the case with the `admin.create` route, the parent substate,
+For the *admin/create* route no `error` substate template was needed. For handling
+[500] errors the parent application `error` substate will be used. And, for
+handling [400] or [422] responses it makes sense to display the errors "in-context"
+- without making a transition to a substate. The only reason the `admin.edit_error`
+substate uses the `admin/edit/error.hbs` template is to handle a [404] and a [500]
+response. That is not the case with the `admin.create` route; the parent substate,
 `application_error` will work just fine.
 
-Pay attention to the naming convention used with ember-cli, the substates use a `.`
-period and `_` for the substate name and the templates use `/` and `-`. So to
-transition to the application error substate use `application_error` like so:
-`this.intermediateTransitionTo('application_error', err)` or to a nested substate:
+Notice the naming convention used with ember-cli, the substates use a `.` period
+and `_` for the substate name and the templates use `/` and `-`. So, to transition
+to the application error substate use `application_error` like so:
+`this.intermediateTransitionTo('application_error', err)`, or to a nested substate:
 `this.intermediateTransitionTo('admin.edit_error', err)`.
 
 
 ## Discussion
 
 The `ApplicationRoute` `error` action handler can be used to catch and handle various
-errors and delegate the displaying of the errors to the ApplicationController and
+errors and delegate the notification of the errors to the ApplicationController and
 accompanying HTMLBars application template.
 
-Or, a route `error` substate with an `*_error` template can handle error events.
+Or, an `applicaton_error` substate with an `applicaton-error` template may handle
+route `error` events.
 
 In the Ember JSONAPI Resources addon a [FetchMixin] defines error types for:
 
@@ -535,30 +540,30 @@ In the Ember JSONAPI Resources addon a [FetchMixin] defines error types for:
 * `ClientError` - handles 40x
 * `FetchError` (default failure) - handles 30x
 
-The error objects thrown by the server for a resource includes the error code.
-You can use the codes to determine how to present the error notification, use
+The error objects thrown by a resource's `service` includes the error code.
+You can use the `code` to determine how to present the error notification, use
 the error type, or use the `error.name` property. The `error.code` the most specific.
 
-Based on the error code the route error action can transition to a custom route
-to handle that specific error type. In the first example a transition is made to
+Based on the `error.code` the route `error` action can transition to a custom route
+to handle that specific error type. In the first example, a transition is made to
 a `/not-found` route, that could have used an `intermediateTransitionTo` to keep
 the URL unchanged.
 
-However, ther is a catch when using a route's `error` action, by doing so the route
+However, there is a catch when using a route's `error` action, by doing so the route
 `error` substates are not used. The second solution does not use use the
-route `error` action. Instead it uses route `error` substates and with `error` templates.
+route `error` action. Instead, it uses route `error` substates with `error` templates.
 
 Using the `error` substates allows the use of the `route-name_error` state and
 associated `route-name-error` template. The `setupController` hook of the `*_error`
 route receives objects: `controller` and `error` (as it's `model`). Using the route
-`error` substate prototype to define properties for the error template is a
-good way to vary the display of the error notifications, based on error codes.
+`error` substate to define properties for the error template is a good way to
+customize the display of the error notifications, depending on the error code.
 
-When the error (likely in a route) is not thrown by one of the model hooks, perhaps
-by a custom `action`, you can decide how to handle the error. If the error is
-recoverable perhpas set properties on the applicaiton controller for display by
-the applicaiton template. Or, if the error is not recoverable perhaps fire the
-`error` event on the route, e.g. `this.send('error', resp);`
+When the error is not thrown by one of the route model hooks, perhaps by a custom
+`action`, you can decide how to handle the error. If the error is recoverable
+perhpas set properties on the applicaiton controller for display by the applicaiton
+template. Or, if the error is not recoverable perhaps fire the `error` event on
+the route, e.g. `this.send('error', resp);`
 
 (One caveat - the current state of using an acceptance test for an error substate
 is that the test may fail. Any error may cause your test adapter to fail the test.
