@@ -218,7 +218,7 @@ The **app/router.js** file will not need any error routes added, they are built-
 Since the `model` is passed to the `setupController(controller, error)` hook,
 the `error.message` property can be rendered to notify the user of the error.
 
-*app/templates/application-error.hbs*
+*app/templates/application-error.hbs**
 
 ```hbs
 <h1>Oops, the app is borked…</h1>
@@ -229,7 +229,7 @@ Alternatively, when a substate is not used to display an error notification,
 your application template can have display any messages that you set on the
 application controller; e.g. `errorMessage` and `errorDetails`.
 
-*app/templates/application.hbs*
+*app/templates/application.hbs**
 
 ```hbs
 {{#if errorMessage}}
@@ -248,14 +248,14 @@ In a route below the application, e.g. the `PostRoute` an error substate can be
 used to branch the display of the title to differentiate between a "client" and
 "server" error like so:
 
-*app/templates/post-error.hbs*
+**app/templates/post-error.hbs**
 
 ```hbs
 <h1>{{title}}</h1>
 <p>{{model.message}}</p>
 ```
 
-*app/routes/post-error.js*
+**app/routes/post-error.js**
 
 ```js
 import Ember from 'ember';
@@ -281,7 +281,7 @@ Since the application template may be used for errors that you do not need to
 transition to an `error` substate to handle, the user will need a way to dismiss.
 An action `dismissErrorMessage` can be used to clear application error properties.
 
-*app/routes/application-error.js*
+**app/routes/application-error.js**
 
 ```js
 import Ember from 'ember';
@@ -311,7 +311,7 @@ If you use any nested routes, for example - post/admin/edit and post/admin/creat
 you can defined specific at that level in the route structure, (below the application's
 default error handing)
 
-*app/templates/admin/edit-error.hbs*
+**app/templates/admin/edit-error.hbs**
 
 ```hbs
 <h1>{{title}}</h1>
@@ -333,7 +333,7 @@ using a *warning* for a condition that should not be handled by a transition. It
 can be helpful during development to log the error conditions so that you can build
 a solution around the desired user experience.
 
-*app/routes/admin/edit-error.js*
+**app/routes/admin/edit-error.js**
 
 ```js
 import Ember from 'ember';
@@ -360,7 +360,7 @@ export default Ember.Route.extend({
 The post form component sends an `update` action to persist changes via the Post
 resource endpoint.
 
-*app/templates/admin/edit.hbs*
+**app/templates/admin/edit.hbs**
 
 ```hbs
 <p><strong>Edit a Blog Post</strong></p>
@@ -370,7 +370,7 @@ resource endpoint.
 The action is triggered after the user exists the field, this prevents a flood
 of updates on every keystroke - from binding a model property to a form input.
 
-*app/components/form-post.js*
+**app/components/form-post.js**
 
 ```js
 import Ember from 'ember';
@@ -408,7 +408,7 @@ is called. Or, an error may be caught by the failed promise.
 
 In the case of an error the changes to the model are rolled back and the error
 response is handled by the route. It depends on the error code whether or not
-a transistion will be made to an error substate. When an error is not thrown by
+a transition will be made to an error substate. When an error is not thrown by
 a route model hook then a transition needs to be made explicitly via `catch`.
 
 In the example below, it would be a bad experience to transition away from the
@@ -416,9 +416,7 @@ admin form the user is editing due to a client error such as "Bad Request" [400]
 or an "Unprocessable Entity" [422]. Instead error properties are set on the
 application controller which results in a dismissible error notification.
 
-*app/routes/admin/edit.js*
-
-The edit 
+**app/routes/admin/edit.js**
 
 ```js
 import Ember from 'ember';
@@ -467,7 +465,7 @@ and *admin/create* routes can use the same behavior.
 
 This mixin can is used to parse the error responses into a specific error details.
 
-*app/mixins/application-errors.js*
+**app/mixins/application-errors.js**
 
 ```js
 import Ember from 'ember';
