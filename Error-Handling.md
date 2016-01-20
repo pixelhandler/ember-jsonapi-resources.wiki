@@ -1,12 +1,8 @@
 ## Problem
 
-Handing data persistence operations (CRUD: create, read, update, delete) between
-your Ember (client) application and API server requires fault tolerance. The app
-needs to notify users of relevant error responses and how to recover from various
-error conditions, e.g. API server error responses.
+Handing data persistence operations between your Ember (client) application and API server requires fault tolerance. The app needs to notify users of relevant error responses and how to recover from various API server error responses.
 
-Handling JSON API error responses for HTTP status codes 400, 404, 422, 500, 502,
-302, etc. should be first class in the application code.
+Handling JSON API error responses for HTTP status codes 400, 404, 422, 500, 502, 302, etc. should be first class in the application code.
 
 ## Solution
 
@@ -26,7 +22,7 @@ substate will not work.
 In this scenario `error` substates will not be used, instead the `error` action
 of an `Ember.Route` will be used to respond to the error.
 
-Here is an ApplicationRoute prototype (class):
+Here is an `ApplicationRoute` prototype (class):
 
 ```js
 /**
@@ -202,10 +198,11 @@ For the [404] Not Found template…
 
 In this scenario `error` actions will not be primarily used, instead the `error`
 substate of an `Ember.Route` will be used to respond to the errors. The `error`
-action will be used secondarily using `send('error')` after a failed update.
+action will be used secondarily by sending an `error` action, `send('error')`,
+after a failed update.
 
-The ember-jsonapi-resources addon has a example "test" app, see [jr-test]. This
-test app includes example code for using `error` substates to handle various
+The [ember-jsonapi-resources] addon has a example "test" app, see [jr-test] which
+includes example code for using `error` substates to handle various server
 responses, i.e. [500], [400], [404], [422].
 
 At the top level, where all `error` events bubble to, is the `ApplicationRoute`.
@@ -214,7 +211,7 @@ An `application_error` substate can be added using a combination of both an
 the `error.message` and have no need to use a condition to set a title on the
 template, then you could use the template alone (without an error route substate).
 
-The application error tempate below handles any error thrown by a route that is
+The application error template below handles any error thrown by a route that is
 not handled by a child route's `error` substate.
 
 The **app/router.js** file will not need any error routes added, they are built-in.
@@ -232,7 +229,6 @@ the `error.message` property can be rendered to notify the user of the error.
 Alternatively, when a substate is not used to display an error notification,
 your application template can display any messages that you set on the
 application controller; e.g. `errorMessage` and `errorDetails`.
-
 **app/templates/application.hbs**
 
 ```hbs
@@ -285,8 +281,8 @@ export default Ember.Route.extend({
 ```
 
 Since the application template may be used for errors that you do not need to
-transition to an `error` substate to handle, the user will need a way to dismiss.
-An action `dismissErrorMessage` can be used to clear application error properties.
+transition to an `error` substate, the user will need a way to dismiss. An
+action `dismissErrorMessage` can be used to clear application error properties.
 
 **app/routes/application-error.js**
 
@@ -314,7 +310,7 @@ that your application should handle without making a transition, conditions will
 need to be added to branch the behavior between using `error` substates and the
 application `error` template.
 
-If you use any nested routes, for example - **admin/edit** and **admin/create**
+If you use any nested routes, for example **admin/edit** and **admin/create**,
 you can define specific error substates at that level in the route structure,
 (below the application's default error handing).
 
@@ -327,9 +323,39 @@ you can define specific error substates at that level in the route structure,
 
 Notice the template above is the same as the 'post-error.hbs' template. The post
 `error` template handles the display of non-admin errors; the "/admin/" directory
-is used for managing content (editing and creating resources).
+is used for editing and creating resources.
 
-* See the [jr-test route.js] file for the route hierarchy used in this solution.
+The route hierarchy used in this example is below. When using the `error` substates
+you do not need to add any routes to the *router.js* file. Error substates are
+built into the [Ember.js] Router.
+
+This is the [jr-test route.js] file:
+
+**app/router.js**
+
+```js
+import Ember from 'ember';
+import config from './config/environment';
+
+const Router = Ember.Router.extend({
+  location: config.locationType
+});
+
+Router.map(function() {
+  this.route('index', { path: '/' });
+  this.route('post', { path: '/:post_id' }, function () {
+    this.route('detail', { path: '/' });
+    this.route('comments');
+  });
+  this.route('admin', function () {
+    this.route('index');
+    this.route('create');
+    this.route('edit', { path: ':edit_id' });
+  });
+});
+
+export default Router;
+```
 
 To assit with testing the `error` substates - I set the `PostController` of the
 backend (API) to respond with an error. This is the repo for the API application:
@@ -513,8 +539,8 @@ export default Ember.Mixin.create({
 
 For the *admin/create* route no `error` substate template was needed. For handling
 [500] errors the parent application `error` substate will be used. And, for
-handling [400] or [422] responses it makes sense to display the errors "in-context"
-- without making a transition to a substate. The only reason the `admin.edit_error`
+handling [400] or [422] responses it makes sense to display the errors "in-context",
+without making a transition to a substate. The only reason the `admin.edit_error`
 substate uses the `admin/edit/error.hbs` template is to handle a [404] and a [500]
 response. That is not the case with the `admin.create` route; the parent substate,
 `application_error` will work just fine.
@@ -527,11 +553,10 @@ to the application error substate use `application_error` like so:
 
 ## Discussion
 
-The `ApplicationRoute` `error` action handler can be used to catch and handle various
-errors and delegate the notification of the errors to the ApplicationController and
-accompanying HTMLBars application template.
-
-Or, an `applicaton_error` substate with an `applicaton-error` template may handle
+The `ApplicationRoute` `error` action handler can be used to catch and handle
+various errors and delegate the notification of the errors to the
+`ApplicationController` and accompanying HTMLBars application template. Or, an
+`applicaton_error` substate with an `applicaton-error` template may handle
 route `error` events.
 
 Also, you may combine both `error` substates and `error` action handling strategies
@@ -539,11 +564,11 @@ in a creative way my sending the `error` event when the error occurs as the resu
 of another action; instead of by a model hook method, e.g. `model`, `beforeModel`,
 `afterModel`, etc.
 
-I favor the second solution using `error` substates as the primary strategy for
-fault tolerance in an ember application. I also like the fact that the `error`
-action may be utilized creatively as a secondary strategy.
+I favor the using `error` substates as the primary strategy for fault tolerance
+in an ember application. I also like the fact that the `error` action may be
+utilized creatively as a secondary strategy.
 
-In the Ember JSONAPI Resources addon a [FetchMixin] defines error types for:
+In the [Ember JSONAPI Resources] addon a [ErrorMixin] defines error types for:
 
 * `ServerError` - handles 50x
 * `ClientError` - handles 40x
@@ -578,19 +603,20 @@ the route, e.g. `this.send('error', resp);`
 is that the test may fail. Any error may cause your test adapter to fail the test.
 See [12791].)
 
-The ember-jsonapi-resources addon uses custom error objects to make fault tolerance
+The [ember-jsonapi-resources] addon uses custom error objects to make fault tolerance
 first class in your ember application.
 
 ### Links
 
-- https://guides.emberjs.com/v2.2.0/routing/loading-and-error-substates/#toc_code-error-code-substates
-- https://github.com/cerebris/jsonapi-resources#error-codes
-- http://jsonapi.org/examples/#error-objects-error-codes
-- http://guides.rubyonrails.org/layouts_and_rendering.html
-- https://github.com/emberjs/ember.js/issues/12791#issuecomment-170675020
-- https://guides.emberjs.com/v2.2.0/configuring-ember/debugging/
+- [Ember.js Loading and Error Substates](https://guides.emberjs.com/v2.2.0/routing/loading-and-error-substates/#toc_code-error-code-substates)
+- [JSON API Error Objects](http://jsonapi.org/examples/#error-objects-error-codes)
+- [JSONAPI::Resources Error Codes](https://github.com/cerebris/jsonapi-resources#error-codes)
+- [Rails Layouts and Rendering](http://guides.rubyonrails.org/layouts_and_rendering.html)
+- [Ember.js Acceptance Testing Issue](https://github.com/emberjs/ember.js/issues/12791#issuecomment-170675020)
+- [Ember.js Debugging](https://guides.emberjs.com/v2.2.0/configuring-ember/debugging/)
 
-[FetchMixin]: https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/mixins/fetch.js#L156-L184
+
+[ErrorMixin]: https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/utils/errors.js
 [jr-test]: https://github.com/pixelhandler/jr-test
 [jr-test route.js]: https://github.com/pixelhandler/jr-test/blob/master/app/router.js
 [blog-api]: https://github.com/pixelhandler/blog-api/tree/ember-jsonapi-resources-testing
@@ -600,3 +626,4 @@ first class in your ember application.
 [404]: http://httpstatus.es/404
 [400]: http://httpstatus.es/400
 [12791]: https://github.com/emberjs/ember.js/issues/12791
+[ember-jsonapi-resources]: http://ember-jsonapi-resources.com
