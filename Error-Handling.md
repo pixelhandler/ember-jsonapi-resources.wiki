@@ -229,6 +229,7 @@ the `error.message` property can be rendered to notify the user of the error.
 Alternatively, when a substate is not used to display an error notification,
 your application template can display any messages that you set on the
 application controller; e.g. `errorMessage` and `errorDetails`.
+
 **app/templates/application.hbs**
 
 ```hbs
@@ -284,7 +285,7 @@ Since the application template may be used for errors that you do not need to
 transition to an `error` substate, the user will need a way to dismiss. An
 action `dismissErrorMessage` can be used to clear application error properties.
 
-**app/routes/application-error.js**
+**app/routes/application.js**
 
 ```js
 import Ember from 'ember';
