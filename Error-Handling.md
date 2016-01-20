@@ -328,7 +328,7 @@ is used for editing and creating resources.
 
 The route hierarchy used in this example is below. When using the `error` substates
 you do not need to add any routes to the *router.js* file. Error substates are
-built into the [Ember.js] Router.
+built into the Ember.js Router.
 
 This is the [jr-test route.js] file:
 
@@ -596,7 +596,7 @@ customize the display of the error notifications, depending on the error code.
 
 When the error is not thrown by one of the route model hooks, perhaps by a custom
 `action`, you can decide how to handle the error. If the error is recoverable
-perhpas set properties on the applicaiton controller for display by the applicaiton
+perhaps set properties on the application controller for display by the application
 template. Or, if the error is not recoverable perhaps fire the `error` event on
 the route, e.g. `this.send('error', resp);`
 
