@@ -1,6 +1,6 @@
 Managing a distributed cache requires flexibility. When a client application receives a representation of a resource from a server, the client should be able to expire that cached object (in the browser application) based on the response headers; or by whatever means the developer chooses. The caching plan for a service is simply a mixin (`ServiceCacheMixin`) that can be easily customized. 
 
-The default `service-cache` mixin provides a basic caching plan using a time value for exiration, which is a property of the resource (defaults to 7 minutes).
+The default `service-cache` mixin provides a basic caching plan using a time value for expiration, which is a property of the resource (defaults to 7 minutes).
 
 Using this mixin, the `store` caches deserialized resources. The `resource` (model) prototype and the `service-cache` mixin work together to provide a basic plan. (A `resource` service is a combination of an `adapter`, `serializer` and `cache` object. The `service` is also injected into the `resource` (model) objects.)
 
