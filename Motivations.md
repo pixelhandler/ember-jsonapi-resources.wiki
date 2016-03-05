@@ -1,3 +1,5 @@
+A few things that I imagined would be included in my ideal persistence solution…
+
 - My API server defines the resources for my client application(s) to consume
 - My client application(s) understand & treat resources as first class, having no need to transform the resource to yet - another representation
 - Wait, no transformation? Yeah, unless I want to, I do not want to be forced to.
