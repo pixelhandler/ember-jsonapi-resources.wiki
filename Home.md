@@ -4,6 +4,7 @@ The wiki section of this repo is a guide for using the ember-jsonapi-resources a
 
 - For general information see the [ember-jsonapi-resources.com](http://ember-jsonapi-resources.com) website
 - For contributing to the project see the [README](https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/README.md)
+- [Motivations](Motivations) that led to this project
 - And, for the backstory: [My Battle with Data Persistence in Ember Apps](http://pixelhandler.com/posts/my-battle-with-data-persistence-in-ember-apps)
 
 ## About the project
