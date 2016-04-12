@@ -23,13 +23,13 @@ Below is a summary of the commands to setup a data service addon using ember-jso
 
 Use `npm link` for local development using your data service. 
 
-If you do not wish to publish your NPM module, set the `public` flag to `false` and update your `license` to `"UNLICENSED"`.
-
 In your package.json use a github URL to reference the `dependency`:
 
     "dependencies": {
       "hotels-service": "git+ssh://git@github.com:organization/hotels-service.git#0.1.0"
     }
+
+If you do not wish to publish your NPM module, in your package.json file… set `private` to `false` and `license` to `"UNLICENSED"`.
 
 ## Discussion
 
