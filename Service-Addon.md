@@ -18,7 +18,7 @@ Below is a summary of the commands to setup a data service addon using ember-jso
     ember addon hotels-service
     npm rm ember-data --save-dev
     ember install ember-jsonapi-resources
-    ember g jsonapi-resource hotel name:string reservation_date:date duration:number created-at:date updated-at:date
+    ember g jsonapi-resource hotel name:string reservation-date:date duration:number created-at:date updated-at:date
     ember generate jsonapi-blueprint hotels-service
 
 Use `npm link` for local development using your data service. 
