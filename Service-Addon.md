@@ -29,7 +29,7 @@ In your package.json use a github URL to reference the `dependency`:
       "hotels-service": "git+ssh://git@github.com:organization/hotels-service.git#0.1.0"
     }
 
-If you do not wish to publish your NPM module, in your package.json file… set `private` to `false` and `license` to `"UNLICENSED"`.
+If you do not wish to publish your NPM module, in your package.json file… set `private` to `true` and `license` to `"UNLICENSED"`.
 
 ## Discussion
 
