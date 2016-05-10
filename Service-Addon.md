@@ -34,3 +34,13 @@ If you do not wish to publish your NPM module, in your package.json file… set 
 ## Discussion
 
 There is no requirement to using services for each of your API endpoints. This is an advantage only when you have many apps or perhaps engines.
+
+### In-repo addon
+
+An alternative to a stand-alone addon is to use an "In-Repo Addon"; example of generating an in-repo addon below…
+
+```bash
+ember install ember-jsonapi-resources
+ember generate in-repo-addon hotels-service
+ember generate jsonapi-resource hotel name:string reservation-date:date duration:number created-at:date updated-at:date --in-repo-addon hotels-service
+```
