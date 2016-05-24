@@ -1,3 +1,15 @@
+With a persisted resource methods are available to modify the resource's relations, `addRelationship`, `addRelationships`, `removeRelationship`, and `removeRelationships`, see the [API Docs](http://ember-jsonapi-resources.com/docs/classes/Resource.html).
+
+These methods do not persist the changes, they only modify the `relationships` `data` stored in the resource. The resource keeps track of it's relations by storing the "resource identifier objects" (type, id).
+
+For a `to-one` relation the `data` is an object (having one resource identifier object or null); and for a `to-many` relation the `data` is an array of resource identifier objects, or an empty array.
+
+See the specific methods to use based on the relationship type. The `relationships` property of the resource looks just like the payload you would expect that is defined by the JSON API 1.0 Specification. The `data` path is like `'relationships.' + relationName + '.data'` the `relationName` would be singular for a `to-one` relation and plural for a `to-many` relation. 
+
+Also, you may just check if the data is an `Array` if so it's a `to-many` relation, otherwise the relation is `to-one`. The promise proxy object that is assigned to the resource using the `hasOne` or `hasMany` Resource helper methods to define a property have the `kind` of relation set, i.e. `hasMany` or `hasOne`.
+
+There are various options to consider when editing Relationships…
+
 ## To-One
 
 Use the store or service `patchRelationship` method.
