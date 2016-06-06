@@ -1,4 +1,4 @@
-With a persisted resource methods are available to modify the resource's relations, `addRelationship`, `addRelationships`, `removeRelationship`, and `removeRelationships`, see the [API Docs](http://ember-jsonapi-resources.com/docs/classes/Resource.html).
+With a persisted resource (model) methods are available to modify the resource's relations, `addRelationship`, `addRelationships`, `removeRelationship`, and `removeRelationships`, see the [API Docs](http://ember-jsonapi-resources.com/docs/classes/Resource.html).
 
 These methods do not persist the changes, they only modify the `relationships` `data` stored in the resource. The resource keeps track of it's relations by storing the "resource identifier objects" (type, id).
 
