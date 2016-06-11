@@ -42,7 +42,9 @@ When replacing all of a resource's relations the adapter will make a PATCH reque
 
 ## Resource Operations Mixin
 
-- See: <https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/mixins/resource-operations.js>
+- See: [addon/mixins/resource-operations.js][resource-operations]
+
+[resource-operations]: https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/mixins/resource-operations.js
 
 Mixin to provide interations between a Resource instance and service/adapter.
 
