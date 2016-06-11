@@ -39,3 +39,13 @@ The JSON API 1.0 Specification indicates that if the server does not support rep
 When replacing all of a resource's relations the adapter will make a PATCH request which includes a array assigned to the `data` node which includes one or more "resource identifier object" (type and id) - the relations to replace the existing ones.
 
 - See: <http://jsonapi.org/format/#crud-updating-to-many-relationships>
+
+## Resource Operations Mixin
+
+- See: <https://github.com/pixelhandler/ember-jsonapi-resources/blob/master/addon/mixins/resource-operations.js>
+
+Mixin to provide interations between a Resource instance and service/adapter.
+
+- Methods: `createRelationship`, `deleteRelationship`, `updateRelationship`
+
+The methods have built in rollback and offer a callback to handler errors. Also they provide an example of how you can create your own methods to operation on the relationships using the related services.
