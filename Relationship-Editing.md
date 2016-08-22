@@ -64,7 +64,7 @@ The JSON API spec has very clear instruction on how to operate on relations, whi
 
 ## Operating on a Resource's Relationships
 
-The [Resource] has `addRelationship` and `removeRelationship` methods for operating on it's `relationships` (internal hash which follows the format of the JSON API spec). The Resource also has the methods that interact with the service (decorated adapter) using at [ResourceOperationsMixin], `patchRelationship`, `createRelationship`, `updateRelationship`, and `deleteRelationship`. See the section above on the "API Contract".
+The [Resource] has `addRelationship` and `removeRelationship` methods for operating on it's `relationships` (internal hash which follows the format of the JSON API spec). The Resource also has methods that interact with the service (decorated Adapter) using a [ResourceOperationsMixin] - `patchRelationship`, `createRelationship`, `updateRelationship`, and `deleteRelationship`. See the section above on the "API Contract".
 
 Instead of defining how you *must* work with relationships in the client application, the above mentioned Resource methods for operating on relationships provide an interface for defining how your relationships should behave according to your application needs. 
 
