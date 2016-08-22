@@ -60,4 +60,33 @@ The Resource (model) and Adapter provide an interface for interacting with the A
 
 The `hasOne` and `hasMany` helpers for a Resource (model) simply setup the `PromiseProxy` object/array. The actual related resource must be requested in order for the relation's `Promise` to resolve. Because `Array`|`Object` `-Proxy` objects use a `content` property to store the proxied object/array - the relation can be found at `model.relation-name(s).content`.
 
-The JSON API spec has very clear instruction on how to operate on relations, which depend on a Resource's `to-one` or `to-many` type of relationship. See the available `Adapter` methods which are callable from the resource itself via `patchRelationship`, `createRelationship`, `updateRelationship`, and `deleteRelationship` methods which are defined in a [ResourceOperationsMixin](http://ember-jsonapi-resources.com/docs/classes/ResourceOperationsMixin.html)
+The JSON API spec has very clear instruction on how to operate on relations, which depend on a Resource's `to-one` or `to-many` type of relationship. See the available `Adapter` methods which are callable from the resource itself via `patchRelationship`, `createRelationship`, `updateRelationship`, and `deleteRelationship` methods which are defined in a [ResourceOperationsMixin]
+
+## Operating on a Resource's Relationships
+
+The [Resource] has `addRelationship` and `removeRelationship` methods for operating on it's `relationships` (internal hash which follows the format of the JSON API spec). The Resource also has the methods that interact with the service (decorated adapter) using at [ResourceOperationsMixin], `patchRelationship`, `createRelationship`, `updateRelationship`, and `deleteRelationship`. See the section above on the "API Contract".
+
+Instead of defining how you *must* work with relationships in the client application, the above mentioned Resource methods for operating on relationships provide an interface for defining how your relationships should behave according to your application needs. 
+
+Often you may decide to re-define the `addRelationship` method to create the desired behavior for how your relationships should interact, for example perhaps if the resource is new (id-less) you may want to fetch the relationship by an id. In some cases you may want to load an incomplete representation of a list of resources to use as options to select from when assigning a relation to a resource. Then after assignment is made you can fetch the complete representation (if needed). In other cases you may want to be more explicit and optimistic, assigning a loaded and complete representation of a relation to a resource and rendering immediately by setting the `model.relation` (to-one) or adding to a `model.relations` (to-many) array.
+
+These various methods can be used as-is; or perhaps redefined according to your applications need(s). For example when a resource is new, and a list of relations are known only by reference (`id` and a `displayName`, an incomplete representation) the `addRelationship` method should also do the work to request the complete representation.
+
+```js
+/**
+  @method addRelationship
+  @param {String} related - resource name
+  @param {String} id
+*/
+addRelationship(related, id) {
+  if (this.get('isNew')) {
+    this.get('store').find(related, id).then(function(resource) {
+      this.set(related, resource);
+    }.bind(this));
+  }
+  return this._super(related, id);
+},
+``` 
+
+[Resource]: http://ember-jsonapi-resources.com/docs/classes/Resource.html
+[ResourceOperationsMixin]: http://ember-jsonapi-resources.com/docs/classes/ResourceOperationsMixin.html
