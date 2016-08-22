@@ -54,7 +54,7 @@ The methods have built in rollback and offer a callback to handler errors. Also 
 
 ## The API Contract
 
-Ember-jsonapi-resources does not implement active record (like) behavior. The library is only concerned with the API contact (the JSON API syntax, format and nomenclature). So the conventions followed for operating on relationships, `to-one` (has-one) and `to-many` (has-many), are about working with the expected JSON format in the client app, not about active record conventions.
+Ember-jsonapi-resources does not implement *Active Record* (like) behavior. The library is only concerned with the API contact (the JSON API syntax, format and nomenclature). So the conventions followed for operating on relationships, `to-one` (has-one) and `to-many` (has-many), are about working with the expected JSON format in the client app, not about active record conventions.
 
 The Resource (model) and Adapter provide an interface for interacting with the API to operate on a resource's relations. Because the Resource does not provide Active Record (like) behavior for modeling relationships, the app developer is free to work with relations as they see fit regarding the application needs - i.e. does a relationship eagerly load, or not? Does editing a relation result in an optimistic or pessimistic representation on screen? (Are changes made to a relation applied only after an API request is successful? Or, is the change to the relation applied and rendered straightaway?)
 
