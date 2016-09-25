@@ -62,6 +62,8 @@ The `hasOne` and `hasMany` helpers for a Resource (model) simply setup the `Prom
 
 The JSON API spec has very clear instruction on how to operate on relations, which depend on a Resource's `to-one` or `to-many` type of relationship. See the available `Adapter` methods which are callable from the resource itself via `patchRelationship`, `createRelationship`, `updateRelationship`, and `deleteRelationship` methods which are defined in a [ResourceOperationsMixin]
 
+In addition to persisting relationship changes separately from PATCH'ing a resource's attribute(s) by using the the service (adapter) methods mentioned above, the `updateResource` has an optional second parameter `includeRelationships` to provide an array with a list of relationship names that should be PATCH'd using the resource's link (endpoint).  This optional argument, provides a way to update attributes and/or relationships together using the main endpoint for the resource.
+
 ## Operating on a Resource's Relationships
 
 The [Resource] has `addRelationship` and `removeRelationship` methods for operating on it's `relationships` (internal hash which follows the format of the JSON API spec). The Resource also has methods that interact with the service (decorated Adapter) using a [ResourceOperationsMixin] - `patchRelationship`, `createRelationship`, `updateRelationship`, and `deleteRelationship`. See the section above on the "API Contract".
