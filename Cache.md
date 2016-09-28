@@ -22,7 +22,7 @@ The [default cache handing properties][resource-cache] of a Resource are `cacheD
 
 The `cacheLookup` method defined in the the `CacheMixin`, utilized in a Resource's service, returns only **non-expired** resource instances. This method is called when finding related resources.
 
-Think of the use case where a `post` has many `comments`. Those `comments` each have one `commenter`. However the `commenters` may not be unique, some `commenters` may have commented more than once on that same `post`. When the proxied relation of a resource is resolved the proxy will first try find the relation using a `promiseFromCache`, otherwise call `service.findRelated`. This prevents duplicate, redundante and uncessesary requests for data during the process of finding each related item in a has many association.
+Think of the use case where a `post` has many `comments`. Those `comments` each have one `commenter`. However the `commenters` may not be unique, some `commenters` may have commented more than once on that same `post`. When the proxied relation of a resource is resolved the proxy will first try find the relation using a `promiseFromCache`, otherwise call `service.findRelated`. This prevents duplicate, redundant and uncessesary requests for data during the process of finding each related item in a has many association.
 
 The Adapter#fetch method always makes a request and will replace the cached resource. If you want to load data from cache use the `store.all` method.
 
