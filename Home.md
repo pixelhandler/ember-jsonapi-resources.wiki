@@ -6,10 +6,4 @@
 
 ## Cookbooks / Wiki pages
 
-* [Config](Config)
-* [Creating a New Resource](Creating a New Resource)
-* [Buffering Changes](Buffering Changes)
-* [Custom HTTP Authorization](Customizing-your-Authorization-Header)
-* [Singleton Resource](Singleton-Resource)
-* [Enum Attributes](Enum Attributes)
-* [Error Handling](Error Handling)
+See the pages linked in the right hand sidebar…
