@@ -10,13 +10,15 @@ Here is an example methods for the `model` hook which uses a resource factory ob
 
 ```javascript
   model() {
-    let owner = (typeof Ember.getOwner === 'function') ? Ember.getOwner(this) : this.container;
-    return owner.lookup('model:post').create({
+    let owner = Ember.getOwner(this);
+    return owner._lookupFactory('model:post').create({ // †
       isNew: true,
       attributes: { date: new Date() }
     });
   },
 ```
+
+† **Note:** eventually `factoryFor` will replace `_lookupFactory`.
 
 A template of a form component can use the `isNew` flag as well as any default attributes you set on the `attributes` hash. When a resource has a `true` value for its `isNew` flag the events are not triggered to notify an adapter that the resource has changed attributes, as it's a new resource.
 
